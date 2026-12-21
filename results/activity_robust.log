@@ -1,0 +1,88 @@
+note: 1670 rotation entries without a valid period set to 'not detected'
+note: 7606 rotation entries without a valid period set to 'not detected'
+activity stars: hosts 2794, controls 85507, controls incl. all-sky bright set 125366; [M/H] columns: mh_gspspec, mh_gspphot
+note: 246 rotation entries without a valid period set to 'not detected'
+
+== 0. BASELINE (as in 06) ==
+NASA, no hot Jupiter                     d -0.00062 [-0.00111,-0.00014] p=0.0123 n=852
+NASA, no HJ, outside Kepler              d -0.00094 [-0.00152,-0.00036] p=0.0014 n=548
+NASA, no HJ, Kepler field                d -0.00003 [-0.00082,+0.00077] p=0.9488 n=304
+NASA, hot Jupiter                        d -0.00001 [-0.00071,+0.00068] p=0.9685 n=423
+NASA, RV, no transiting planet           d -0.00219 [-0.00502,+0.00064] p=0.1292 n=19
+NASA, any RV planet (no HJ)              d -0.00200 [-0.00315,-0.00085] p=0.0007 n=68
+astrometric, P_exo>0.5                   d +0.00052 [+0.00009,+0.00096] p=0.0175 n=1361
+astrometric, P_exo>0.9                   d +0.00039 [-0.00016,+0.00094] p=0.1657 n=861
+astrometric, 0.5<P_exo<=0.9              d +0.00076 [+0.00011,+0.00141] p=0.0216 n=500
+astrometric, P_exo<=0.5                  d +0.00115 [+0.00067,+0.00164] p=0.0000 n=1286
+astrometric, m2_upper < 0.398            d -0.00082 [-0.00131,-0.00034] p=0.0009 n=823
+astrometric, m2_upper 0.398-0.96         d +0.00204 [+0.00125,+0.00284] p=0.0000 n=617
+astrometric, m2_upper >= 0.96            d +0.00161 [+0.00115,+0.00207] p=0.0000 n=1467
+astrometric, exoplanet-selected          d +0.00069 [+0.00031,+0.00106] p=0.0004 n=2055
+astrometric, other (BD/low-mass)         d +0.00159 [+0.00101,+0.00217] p=0.0000 n=1090
+
+== 1. METALLICITY ==
+NASA, no hot Jupiter [stars with mh_gsps d -0.00065 [-0.00111,-0.00018] p=0.0066 n=852   ([M/H] imbalance before: +0.079 dex)
+NASA, no hot Jupiter [+mh_gspspec matche d -0.00048 [-0.00096,+0.00001] p=0.0571 n=591   (after: +0.004 dex)
+NASA, no HJ, outside Kepler [stars with  d -0.00094 [-0.00152,-0.00037] p=0.0013 n=548   ([M/H] imbalance before: +0.082 dex)
+NASA, no HJ, outside Kepler [+mh_gspspec d -0.00085 [-0.00143,-0.00028] p=0.0036 n=390   (after: +0.005 dex)
+NASA, hot Jupiter [stars with mh_gspspec d +0.00002 [-0.00067,+0.00071] p=0.9580 n=423   ([M/H] imbalance before: +0.171 dex)
+NASA, hot Jupiter [+mh_gspspec matched]  d +0.00038 [-0.00034,+0.00111] p=0.2986 n=317   (after: +0.011 dex)
+astrometric, P_exo>0.5 [stars with mh_gs d +0.00055 [+0.00011,+0.00098] p=0.0132 n=1361   ([M/H] imbalance before: +0.082 dex)
+astrometric, P_exo>0.5 [+mh_gspspec matc d +0.00069 [+0.00024,+0.00114] p=0.0026 n=919   (after: +0.006 dex)
+astrometric, exoplanet-selected [stars w d +0.00071 [+0.00033,+0.00109] p=0.0002 n=2054   ([M/H] imbalance before: +0.047 dex)
+astrometric, exoplanet-selected [+mh_gsp d +0.00086 [+0.00049,+0.00122] p=0.0000 n=1395   (after: +0.003 dex)
+astrometric, other (BD/low-mass) [stars  d +0.00160 [+0.00101,+0.00220] p=0.0000 n=1089   ([M/H] imbalance before: -0.031 dex)
+astrometric, other (BD/low-mass) [+mh_gs d +0.00165 [+0.00113,+0.00217] p=0.0000 n=763   (after: -0.003 dex)
+NASA, no hot Jupiter [stars with mh_gspp d -0.00062 [-0.00111,-0.00014] p=0.0123 n=852   ([M/H] imbalance before: +0.060 dex)
+NASA, no hot Jupiter [+mh_gspphot matche d -0.00036 [-0.00088,+0.00016] p=0.1767 n=691   (after: +0.013 dex)
+NASA, no HJ, outside Kepler [stars with  d -0.00094 [-0.00152,-0.00036] p=0.0014 n=548   ([M/H] imbalance before: +0.065 dex)
+NASA, no HJ, outside Kepler [+mh_gspphot d -0.00085 [-0.00143,-0.00026] p=0.0044 n=430   (after: +0.013 dex)
+NASA, hot Jupiter [stars with mh_gspphot d -0.00001 [-0.00071,+0.00068] p=0.9685 n=423   ([M/H] imbalance before: +0.127 dex)
+NASA, hot Jupiter [+mh_gspphot matched]  d +0.00005 [-0.00059,+0.00070] p=0.8669 n=334   (after: +0.021 dex)
+astrometric, P_exo>0.5 [stars with mh_gs d +0.00052 [+0.00009,+0.00096] p=0.0175 n=1361   ([M/H] imbalance before: +0.082 dex)
+astrometric, P_exo>0.5 [+mh_gspphot matc d +0.00076 [+0.00032,+0.00120] p=0.0007 n=1009   (after: +0.012 dex)
+astrometric, exoplanet-selected [stars w d +0.00069 [+0.00031,+0.00106] p=0.0004 n=2055   ([M/H] imbalance before: +0.056 dex)
+astrometric, exoplanet-selected [+mh_gsp d +0.00090 [+0.00052,+0.00127] p=0.0000 n=1576   (after: +0.007 dex)
+astrometric, other (BD/low-mass) [stars  d +0.00159 [+0.00101,+0.00217] p=0.0000 n=1090   ([M/H] imbalance before: -0.010 dex)
+astrometric, other (BD/low-mass) [+mh_gs d +0.00142 [+0.00086,+0.00198] p=0.0000 n=915   (after: -0.005 dex)
+
+== 2. INPUT STELLAR PARAMETERS (activityindex_input) ==
+           hosts (NASA)  controls  astrometric
+act_input                                     
+EspCs             0.554     0.584        0.586
+GSP-Phot          0.441     0.377        0.410
+GSP-Spec          0.005     0.038        0.004
+NASA, no hot Jupiter [input=EspCs]       d -0.00034 [-0.00109,+0.00041] p=0.3781 n=518
+astrometric, P_exo>0.5 [input=EspCs]     d +0.00078 [+0.00023,+0.00133] p=0.0055 n=827
+astrometric, other (BD/low-mass) [input= d +0.00163 [+0.00092,+0.00233] p=0.0000 n=766
+NASA, no hot Jupiter [input=GSP-Phot]    d -0.00062 [-0.00126,+0.00002] p=0.0557 n=233
+astrometric, P_exo>0.5 [input=GSP-Phot]  d +0.00035 [-0.00016,+0.00087] p=0.1780 n=360
+astrometric, other (BD/low-mass) [input= d +0.00084 [+0.00009,+0.00159] p=0.0284 n=215
+
+== 3. BINARIES ==
+astrometric, P_exo>0.5                   d +0.00052 [+0.00009,+0.00096] p=0.0175 n=1361
+astrometric, P_exo>0.9                   d +0.00039 [-0.00016,+0.00094] p=0.1657 n=861
+astrometric, 0.5<P_exo<=0.9              d +0.00076 [+0.00011,+0.00141] p=0.0216 n=500
+astrometric, P_exo<=0.5                  d +0.00115 [+0.00067,+0.00164] p=0.0000 n=1286
+astrometric, m2_upper < 0.398            d -0.00082 [-0.00131,-0.00034] p=0.0009 n=823
+astrometric, m2_upper 0.398-0.96         d +0.00204 [+0.00125,+0.00284] p=0.0000 n=617
+astrometric, m2_upper >= 0.96            d +0.00161 [+0.00115,+0.00207] p=0.0000 n=1467
+astrometric, exoplanet-selected          d +0.00069 [+0.00031,+0.00106] p=0.0004 n=2055
+astrometric, other (BD/low-mass)         d +0.00159 [+0.00101,+0.00217] p=0.0000 n=1090
+NASA, no hot Jupiter [RUWE<1.2]          d -0.00060 [-0.00108,-0.00011] p=0.0164 n=843
+NASA, no HJ, outside Kepler [RUWE<1.2]   d -0.00089 [-0.00148,-0.00031] p=0.0027 n=544
+
+== 4. RV HOSTS with all-sky bright controls ==
+NASA, RV, no transiting planet [+bright  d -0.00182 [-0.00285,-0.00079] p=0.0005 n=140
+NASA, any RV planet (no HJ) [+bright poo d -0.00206 [-0.00288,-0.00125] p=0.0000 n=198
+NASA, no hot Jupiter [+bright pool]      d -0.00076 [-0.00124,-0.00027] p=0.0023 n=1017
+NASA, no HJ, outside Kepler [+bright poo d -0.00103 [-0.00152,-0.00054] p=0.0000 n=713
+astrometric, P_exo>0.5 [+bright pool]    d +0.00045 [+0.00005,+0.00086] p=0.0296 n=1424
+NASA, RV, no transiting planet [+bright, d -0.00244 [-0.00376,-0.00112] p=0.0003 n=86
+NASA, any RV planet (no HJ) [+bright, +m d -0.00260 [-0.00357,-0.00163] p=0.0000 n=134
+
+== PLACEBOS (robust rejections must be <= ~0.10, mean d ~ 0) ==
+NASA, no hot Jupiter [+mh_gspspec]: robust p<0.05 in 0.06 of 50; mean d -0.00004 (sd 0.00025)
+astrometric, P_exo>0.5 [+mh_gspspec]: robust p<0.05 in 0.02 of 50; mean d -0.00009 (sd 0.00017)
+NASA, any RV planet [+bright pool]: robust p<0.05 in 0.00 of 50; mean d +0.00011 (sd 0.00048)
+wrote activity_robust_results.csv

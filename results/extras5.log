@@ -1,0 +1,122 @@
+A. host_methods.csv exists, skipping
+B. astro_hosts.csv exists, skipping
+C. controls_bright.csv exists, skipping
+D. tiers from best_rotation_period, num_valid_segments and the full-series period (authors' rule)
+D. 313 tier ranges, 313 to fetch, 4 at a time
+  D. tier range 20/313
+  (status check failed: HTTPSConnectionPool(host='gea.esac.esa.int', port=443): Read timed out. (read ti; trying again)
+  (status check failed: HTTPSConnectionPool(host='gea.esac.esa.int', port=443): Read timed out. (read ti; trying again)
+  (status check failed: HTTPSConnectionPool(host='gea.esac.esa.int', port=443): Read timed out. (read ti; trying again)
+  (status check failed: HTTPSConnectionPool(host='gea.esac.esa.int', port=443): Read timed out. (read ti; trying again)
+  (status check failed: HTTPSConnectionPool(host='gea.esac.esa.int', port=443): Read timed out. (read ti; trying again)
+  (status check failed: HTTPSConnectionPool(host='gea.esac.esa.int', port=443): Read timed out. (read ti; trying again)
+  D. tier range 40/313
+  (status check failed: HTTPSConnectionPool(host='gea.esac.esa.int', port=443): Read timed out. (read ti; trying again)
+  (status check failed: HTTPSConnectionPool(host='gea.esac.esa.int', port=443): Read timed out. (read ti; trying again)
+  (status check failed: HTTPSConnectionPool(host='gea.esac.esa.int', port=443): Read timed out. (read ti; trying again)
+  (status check failed: HTTPSConnectionPool(host='gea.esac.esa.int', port=443): Read timed out. (read ti; trying again)
+  D. tier range 60/313
+  (status check failed: HTTPSConnectionPool(host='gea.esac.esa.int', port=443): Read timed out. (read ti; trying again)
+  (status check failed: HTTPSConnectionPool(host='gea.esac.esa.int', port=443): Read timed out. (read ti; trying again)
+  D. tier range 80/313
+/home/harshaa/.local/lib/python3.14/site-packages/pyvo/dal/query.py:403: DALOverflowWarning: Results truncated due to server limits. Consider setting a maxrec value.
+  warn("Results truncated due to server limits. Consider "
+  slice 54144784-54339147 too heavy for the server; splitting
+/home/harshaa/.local/lib/python3.14/site-packages/pyvo/dal/query.py:403: DALOverflowWarning: Results truncated due to server limits. Consider setting a maxrec value.
+  warn("Results truncated due to server limits. Consider "
+  slice 54241965-54339147 too heavy for the server; splitting
+  (status check failed: HTTPSConnectionPool(host='gea.esac.esa.int', port=443): Read timed out. (read ti; trying again)
+  D. tier range 100/313
+  (status check failed: HTTPSConnectionPool(host='gea.esac.esa.int', port=443): Read timed out. (read ti; trying again)
+  (status check failed: HTTPSConnectionPool(host='gea.esac.esa.int', port=443): Read timed out. (read ti; trying again)
+  D. tier range 120/313
+  (status check failed: HTTPSConnectionPool(host='gea.esac.esa.int', port=443): Read timed out. (read ti; trying again)
+  (status check failed: HTTPSConnectionPool(host='gea.esac.esa.int', port=443): Read timed out. (read ti; trying again)
+  (status check failed: HTTPSConnectionPool(host='gea.esac.esa.int', port=443): Read timed out. (read ti; trying again)
+  D. tier range 140/313
+  (status check failed: HTTPSConnectionPool(host='gea.esac.esa.int', port=443): Read timed out. (read ti; trying again)
+  D. tier range 160/313
+  (status check failed: HTTPSConnectionPool(host='gea.esac.esa.int', port=443): Read timed out. (read ti; trying again)
+  (status check failed: HTTPSConnectionPool(host='gea.esac.esa.int', port=443): Read timed out. (read ti; trying again)
+  (status check failed: HTTPSConnectionPool(host='gea.esac.esa.int', port=443): Read timed out. (read ti; trying again)
+  (status check failed: HTTPSConnectionPool(host='gea.esac.esa.int', port=443): Read timed out. (read ti; trying again)
+  D. tier range 180/313
+  (status check failed: HTTPSConnectionPool(host='gea.esac.esa.int', port=443): Read timed out. (read ti; trying again)
+/home/harshaa/.local/lib/python3.14/site-packages/pyvo/dal/query.py:403: DALOverflowWarning: Results truncated due to server limits. Consider setting a maxrec value.
+  warn("Results truncated due to server limits. Consider "
+  slice 117555777-117797715 too heavy for the server; splitting
+/home/harshaa/.local/lib/python3.14/site-packages/pyvo/dal/query.py:403: DALOverflowWarning: Results truncated due to server limits. Consider setting a maxrec value.
+  warn("Results truncated due to server limits. Consider "
+  slice 117555777-117676746 too heavy for the server; splitting
+  (status check failed: HTTPSConnectionPool(host='gea.esac.esa.int', port=443): Read timed out. (read ti; trying again)
+/home/harshaa/.local/lib/python3.14/site-packages/pyvo/dal/query.py:403: DALOverflowWarning: Results truncated due to server limits. Consider setting a maxrec value.
+  warn("Results truncated due to server limits. Consider "
+  slice 117616261-117676746 too heavy for the server; splitting
+  D. tier range 200/313
+/home/harshaa/.local/lib/python3.14/site-packages/pyvo/dal/query.py:403: DALOverflowWarning: Results truncated due to server limits. Consider setting a maxrec value.
+  warn("Results truncated due to server limits. Consider "
+  slice 125512578-125703174 too heavy for the server; splitting
+  (status check failed: HTTPSConnectionPool(host='gea.esac.esa.int', port=443): Read timed out. (read ti; trying again)
+  (status check failed: HTTPSConnectionPool(host='gea.esac.esa.int', port=443): Read timed out. (read ti; trying again)
+  (status check failed: HTTPSConnectionPool(host='gea.esac.esa.int', port=443): Read timed out. (read ti; trying again)
+  (status check failed: HTTPSConnectionPool(host='gea.esac.esa.int', port=443): Read timed out. (read ti; trying again)
+  (status check failed: HTTPSConnectionPool(host='gea.esac.esa.int', port=443): Read timed out. (read ti; trying again)
+  (status check failed: HTTPSConnectionPool(host='gea.esac.esa.int', port=443): Read timed out. (read ti; trying again)
+  D. tier range 220/313
+  (status check failed: HTTPSConnectionPool(host='gea.esac.esa.int', port=443): Read timed out. (read ti; trying again)
+  (status check failed: HTTPSConnectionPool(host='gea.esac.esa.int', port=443): Read timed out. (read ti; trying again)
+  D. tier range 240/313
+/home/harshaa/.local/lib/python3.14/site-packages/pyvo/dal/query.py:403: DALOverflowWarning: Results truncated due to server limits. Consider setting a maxrec value.
+  warn("Results truncated due to server limits. Consider "
+  slice 158246369-158435600 too heavy for the server; splitting
+  D. tier range 260/313
+  (status check failed: HTTPSConnectionPool(host='gea.esac.esa.int', port=443): Read timed out. (read ti; trying again)
+/home/harshaa/.local/lib/python3.14/site-packages/pyvo/dal/query.py:403: DALOverflowWarning: Results truncated due to server limits. Consider setting a maxrec value.
+  warn("Results truncated due to server limits. Consider "
+  slice 169452234-169649444 too heavy for the server; splitting
+/home/harshaa/.local/lib/python3.14/site-packages/pyvo/dal/query.py:403: DALOverflowWarning: Results truncated due to server limits. Consider setting a maxrec value.
+  warn("Results truncated due to server limits. Consider "
+  slice 169452234-169550839 too heavy for the server; splitting
+/home/harshaa/.local/lib/python3.14/site-packages/pyvo/dal/query.py:403: DALOverflowWarning: Results truncated due to server limits. Consider setting a maxrec value.
+  warn("Results truncated due to server limits. Consider "
+  slice 172052606-172249397 too heavy for the server; splitting
+  (status check failed: HTTPSConnectionPool(host='gea.esac.esa.int', port=443): Read timed out. (read ti; trying again)
+/home/harshaa/.local/lib/python3.14/site-packages/pyvo/dal/query.py:403: DALOverflowWarning: Results truncated due to server limits. Consider setting a maxrec value.
+  warn("Results truncated due to server limits. Consider "
+  slice 169501536-169550839 too heavy for the server; splitting
+/home/harshaa/.local/lib/python3.14/site-packages/pyvo/dal/query.py:403: DALOverflowWarning: Results truncated due to server limits. Consider setting a maxrec value.
+  warn("Results truncated due to server limits. Consider "
+  slice 176698301-176889322 too heavy for the server; splitting
+  (status check failed: 500 Server Error: 500 for url: https://gea.esac.esa.int/tap-server/tap/async/2d2; trying again)
+  (status check failed: HTTPSConnectionPool(host='gea.esac.esa.int', port=443): Read timed out. (read ti; trying again)
+/home/harshaa/.local/lib/python3.14/site-packages/pyvo/dal/query.py:403: DALOverflowWarning: Results truncated due to server limits. Consider setting a maxrec value.
+  warn("Results truncated due to server limits. Consider "
+  slice 169550839-169649444 too heavy for the server; splitting
+/home/harshaa/.local/lib/python3.14/site-packages/pyvo/dal/query.py:403: DALOverflowWarning: Results truncated due to server limits. Consider setting a maxrec value.
+  warn("Results truncated due to server limits. Consider "
+  slice 169550839-169600141 too heavy for the server; splitting
+  D. tier range 280/313
+  (status check failed: HTTPSConnectionPool(host='gea.esac.esa.int', port=443): Read timed out. (read ti; trying again)
+/home/harshaa/.local/lib/python3.14/site-packages/pyvo/dal/query.py:403: DALOverflowWarning: Results truncated due to server limits. Consider setting a maxrec value.
+  warn("Results truncated due to server limits. Consider "
+  slice 176793811-176889322 too heavy for the server; splitting
+  (status check failed: HTTPSConnectionPool(host='gea.esac.esa.int', port=443): Read timed out. (read ti; trying again)
+  ...job EXECUTING, 123 s elapsed
+  (status check failed: HTTPSConnectionPool(host='gea.esac.esa.int', port=443): Read timed out. (read ti; trying again)
+  (status check failed: HTTPSConnectionPool(host='gea.esac.esa.int', port=443): Read timed out. (read ti; trying again)
+  (status check failed: HTTPSConnectionPool(host='gea.esac.esa.int', port=443): Read timed out. (read ti; trying again)
+  (status check failed: HTTPSConnectionPool(host='gea.esac.esa.int', port=443): Read timed out. (read ti; trying again)
+  D. tier range 300/313
+  (status check failed: HTTPSConnectionPool(host='gea.esac.esa.int', port=443): Read timed out. (read ti; trying again)
+  (status check failed: HTTPSConnectionPool(host='gea.esac.esa.int', port=443): Read timed out. (read ti; trying again)
+  ...job EXECUTING, 255 s elapsed
+  (status check failed: HTTPSConnectionPool(host='gea.esac.esa.int', port=443): Read timed out. (read ti; trying again)
+  (status check failed: HTTPSConnectionPool(host='gea.esac.esa.int', port=443): Read timed out. (read ti; trying again)
+  (status check failed: HTTPSConnectionPool(host='gea.esac.esa.int', port=443): Read timed out. (read ti; trying again)
+tier range 179745317 failed (TAP job still EXECUTING after 358 s); retry 1/7 in 20s
+  D. tier range 313/313
+  (status check failed: HTTPSConnectionPool(host='gea.esac.esa.int', port=443): Read timed out. (read ti; trying again)
+D. rows without a rotation period (cycle/RV-only): 9430
+D. rot_tiers.csv: 172281 stars; tier fractions {'Bronze': 0.404, 'Gold': 0.386, 'Silver': 0.21}; rotation entries without a tier: 0
+   (whole DR4 catalogue for comparison: Gold 0.44, Silver 0.23, Bronze 0.33)
+DONE: extras complete

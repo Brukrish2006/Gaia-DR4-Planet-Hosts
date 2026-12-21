@@ -1,0 +1,14 @@
+placebo,rate
+"Rotation: detection, known-host-like",0.11
+"Rotation: period, known-host-like",0.03
+"Rotation (det.-matched): period, known-host-like",0.1
+"Rotation (det.-matched): amplitude, known-host-like",0.06
+"Rotation: detection, astrometric-like",0.02
+"Rotation: period, astrometric-like",0.0
+Kepler-field controls: period,0.03
+Kepler-field controls: amplitude,0.05
+Activity: known-host-like,0.0
+Activity: astrometric-like,0.06
+Activity + [M/H]: known-host-like,0.06
+Activity + [M/H]: astrometric-like,0.02
+"Activity, bright pool: RV-host-like",0.0
