@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "Planet hosts vs look-alike field stars in Gaia DR4: rotation, starspots and chromospheric activity"
+authors:
+  - family-names: Adhikary
+    given-names: Harsha
+    affiliation: "Indian Institute of Science, Bengaluru"
+date-released: 2026-12-21
+version: "1.0"
+license: MIT

@@ -1,0 +1,27 @@
+note: 1670 rotation entries without a valid period set to 'not detected'
+note: 7606 rotation entries without a valid period set to 'not detected'
+with an activity index: 2794 hosts, 85507 controls
+note: 246 rotation entries without a valid period set to 'not detected'
+
+ACTIVITY INDEX: host minus 10 matched controls (units of the index; robust 95% CI)
+all hosts                              d -0.0004 [-0.0009,-0.0000] p=0.0453 (perm 0.0455, unadj -0.0004) n=1275/2794  ctrl sd 0.0094
+PRIMARY: no hot Jupiter                d -0.0006 [-0.0011,-0.0001] p=0.0123 (perm 0.0255, unadj -0.0006) n=852/2173  ctrl sd 0.0096
+hot Jupiter                            d -0.0000 [-0.0007,+0.0007] p=0.9685 (perm 0.9715, unadj +0.0000) n=423/621  ctrl sd 0.0089
+giant, not hot Jupiter                 d -0.0012 [-0.0021,-0.0002] p=0.0185 (perm 0.0635, unadj -0.0011) n=133/389  ctrl sd 0.0087
+no giant planet                        d -0.0005 [-0.0011,+0.0000] p=0.0635 (perm 0.0900, unadj -0.0005) n=719/1784  ctrl sd 0.0097
+no HJ, Kepler field                    d -0.0000 [-0.0008,+0.0008] p=0.9488 (perm 0.9535, unadj -0.0000) n=304/984  ctrl sd 0.0105
+no HJ, outside Kepler field            d -0.0009 [-0.0015,-0.0004] p=0.0014 (perm 0.0055, unadj -0.0009) n=548/1189  ctrl sd 0.0091
+any transiting planet (no HJ)          d -0.0006 [-0.0011,-0.0001] p=0.0166 (perm 0.0385, unadj -0.0006) n=832/1882  ctrl sd 0.0096
+RV, no transiting planet               d -0.0022 [-0.0050,+0.0006] p=0.1292 (perm 0.2334, unadj -0.0022) n=19/273  ctrl sd 0.0103
+no HJ, colour bp_rp<0.8 (F/early G)    d -0.0004 [-0.0013,+0.0004] p=0.2860 (perm 0.3683, unadj -0.0005) n=276/452  ctrl sd 0.0091
+no HJ, colour 0.8-1.2 (G/K)            d -0.0006 [-0.0013,+0.0002] p=0.1192 (perm 0.0785, unadj -0.0005) n=527/1237  ctrl sd 0.0083
+no HJ, colour 1.2-2.0 (K/early M)      d -0.0018 [-0.0047,+0.0011] p=0.2198 (perm 0.2434, unadj -0.0018) n=49/337  ctrl sd 0.0109
+no HJ, colour >2.0 (M)                 d +nan [+nan,+nan] p=nan (perm nan, unadj +nan) n=0/147  ctrl sd nan
+DR4 astrometric, P_exo>0.5             d +0.0005 [+0.0001,+0.0010] p=0.0175 (perm 0.0130, unadj +0.0005) n=1361/1938  ctrl sd 0.0096
+DR4 astrometric, exoplanet-selected    d +0.0007 [+0.0003,+0.0011] p=0.0004 (perm 0.0005, unadj +0.0007) n=2055/3657  ctrl sd 0.0094
+DR4 astrometric, other (BD/low-mass)   d +0.0016 [+0.0010,+0.0022] p=0.0000 (perm 0.0005, unadj +0.0016) n=1090/1816  ctrl sd 0.0090
+
+PLACEBO (must be <= ~0.10 robust rejections, mean d ~ 0):
+primary sample: robust p<0.05 in 0.00 of 100 trials (permutation 0.05); mean d +0.0000 (sd 0.0003)
+astrometric look-alikes: robust p<0.05 in 0.06 of 50 trials (permutation 0.06); mean d -0.0001 (sd 0.0002)
+wrote activity_results.csv

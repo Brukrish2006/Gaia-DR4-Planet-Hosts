@@ -1,0 +1,31 @@
+note: 7606 rotation entries without a valid period set to 'not detected'
+note: 117130 rotation entries without a valid period set to 'not detected'
+note: 1670 rotation entries without a valid period set to 'not detected'
+Kepler-box hosts 1806 (with a period 133); all-sky controls 1942231; Kepler-field controls 1556706 (with a period 41961)
+
+Kepler-box hosts, no hot Jupiter (1725)
+  A vs all-sky controls     : PERIOD(det-matched) +0.082 [-0.064,+0.228] p=0.2698 | AMP +0.171 [+0.081,+0.262] p=0.0002 | n=106
+     DETECT host 0.069 vs ctrl 0.066 d=+0.001 [-0.021,+0.022] (matched 1697/1725)
+  B vs Kepler-field controls: PERIOD(det-matched) +0.081 [-0.038,+0.200] p=0.1806 | AMP +0.018 [-0.060,+0.097] p=0.6463 | n=115
+     DETECT host 0.071 vs ctrl 0.068 d=+0.003 [-0.011,+0.017] (matched 1711/1725)
+
+Kepler-box hot-Jupiter hosts (81)
+  A vs all-sky controls     : PERIOD(det-matched) +nan [+nan,+nan] p=nan | AMP +nan [+nan,+nan] p=nan | n=0
+     DETECT host 0.114 vs ctrl 0.084 d=+0.026 [-0.057,+0.110] (matched 79/81)
+  B vs Kepler-field controls: PERIOD(det-matched) +nan [+nan,+nan] p=nan | AMP +nan [+nan,+nan] p=nan | n=0
+     DETECT host 0.111 vs ctrl 0.067 d=+0.045 [-0.027,+0.117] (matched 81/81)
+
+Kepler-box hosts, all (1806)
+  A vs all-sky controls     : PERIOD(det-matched) +0.067 [-0.074,+0.207] p=0.3516 | AMP +0.169 [+0.081,+0.256] p=0.0002 | n=114
+     DETECT host 0.071 vs ctrl 0.067 d=+0.002 [-0.019,+0.023] (matched 1776/1806)
+  B vs Kepler-field controls: PERIOD(det-matched) +0.071 [-0.050,+0.192] p=0.2476 | AMP +0.023 [-0.054,+0.100] p=0.5612 | n=124
+     DETECT host 0.073 vs ctrl 0.068 d=+0.005 [-0.009,+0.018] (matched 1792/1806)
+
+C  SKY NULL: ordinary Kepler-field stars that look like the hosts, vs all-sky controls (30 draws)
+  Kepler-field look-alikes vs all-sky: d_logP mean -0.025 (sd 0.057), d_amp mean +0.166 (sd 0.045), d_det mean -0.0010, n~97
+  -> if these match comparison A, the all-sky offsets for Kepler hosts are a sky-position effect
+
+PLACEBO for B (Kepler-field look-alikes posing as hosts, vs other Kepler-field stars; 100 trials):
+  det-matched: robust p<0.05 period 0.03, amp 0.05; mean d_logP -0.0004 (sd 0.0553), mean d_amp +0.0207 (sd 0.0363)
+  detection: robust p<0.05 0.07, mean d_det -0.0015
+wrote kepler_sky_results.csv, kepler_sky_null.csv
