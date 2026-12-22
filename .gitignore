@@ -15,3 +15,7 @@ report/*.out
 report/*.fls
 report/*.fdb_latexmk
 report/*.synctex.gz
+
+# v2 run files (copy v2_out/ to results/v2/ when committing results)
+pipeline/v2_out/
+pipeline/v2_fetch_config.json

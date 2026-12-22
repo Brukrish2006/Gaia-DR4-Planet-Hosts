@@ -197,4 +197,34 @@ than X", with X from its interval, not as "no difference".
 
 ## Amendments
 
-(none yet)
+All of the following were made on 22 December 2026, while writing and testing the code on
+synthetic data, **before any v2 data were downloaded**. Hypotheses, samples, statistics and the
+decision rule are unchanged unless stated.
+
+1. **H7 matching drops G** (changes Sect. 4). Look-alikes for H7 are matched on BP-RP, distance
+   (+/-10%) and sin(ecliptic latitude) only. Reason: matching G as well as distance fixes M_G to
+   within about 0.46 mag, so binaries that are clearly overluminous find no single
+   main-sequence look-alikes. In the synthetic check (`test_synthetic.py v2`, F) only about 40%
+   of the top tertile of f was matched with G included, against about 93% without it. Those
+   are exactly the stars H7 is about.
+2. **Main-sequence ridge, implementation** (Sect. 3). Pool stars with M_G < 2.5 are left out
+   first (no main-sequence star at BP-RP >= 0.55 is that bright), and in each 0.05-mag colour
+   bin the median is recomputed three times from stars within +/-0.75 mag of the previous
+   median, so giants and white dwarfs do not pull it.
+3. **Look-alike pool.** As in v1, all known hosts and all candidate hosts are removed from the
+   pool, and now also every star in the downloaded two-body orbit table (any solution type).
+   H8 and H9 use v1's standard pool (control patches with an activity index), as v1's
+   astrometric-host tests did, not the all-sky bright set.
+4. **Source of f** (Sect. 5, H7). The catalogue flux ratio is used only if it is present for
+   at least 50% of S-lum; otherwise f comes from dM_G for every star. One rule for all stars, so
+   the two kinds of f are never mixed.
+5. **One row per star.** Orbits: the most significant astrometric solution (types containing
+   "Orbital" or "AstroSpectroSB1", as in v1). Masses: the row with the highest P_exo (as v1),
+   then one with an m2_lower, preferring an astrometric ("Orbital") combination method.
+6. **Bootstrap size in placebo trials:** a third of the main value (333 of 1,000) for speed. The
+   primary tests use 1,000. On fake data with 100 trials each, the placebos rejected in 2%
+   (H7), 7% (H8) and 5% (H9) of trials.
+7. **Files.** Fetch: `pipeline/11_fetch_v2.py`. Analysis: `pipeline/12_activity_v2.py`, with
+   shared code in `pipeline/v2_stats.py`. Outputs go to `v2_out/` in the working folder, and are
+   copied to `results/v2/` for the repository. `pipeline/test_v2_dryrun.py` runs the whole
+   analysis on fake input files.

@@ -54,6 +54,19 @@ Then `python3 report/make_figures.py` redraws the figures from `results/`.
 
 Practical notes for the Gaia archive: anonymous queries stop after 60 s, so the scripts query by `source_id` ranges and split slow ranges. The archive can also return a truncated result with only a warning; `safeio.tap_async` treats that as an error and splits the query.
 
+## v2 extension (in progress)
+
+v1 is frozen at tag `v1.0`. The follow-up asks what sets the activity of Gaia's astrometric hosts: companion light, astrometric detection selection, or the planet. Its plan, frozen before any v2 data, is [`docs/PLAN_v2.md`](docs/PLAN_v2.md).
+
+| Step | Command | Output |
+| --- | --- | --- |
+| check | `python3 test_synthetic.py v2` and `python3 test_v2_dryrun.py` | synthetic checks F-H; full run on fake files |
+| fetch | `nohup python3 -u 11_fetch_v2.py > fetch_v2.log 2>&1 &` | `v2_*.csv`, `v2_fetch_config.json` |
+| step 0 | `python3 12_activity_v2.py` | `v2_out/step0.log` (read it, then go on) |
+| run | `nohup python3 -u 12_activity_v2.py --run > activity_v2.log 2>&1 &` | `v2_out/verdict.md`, `v2_out/results_v2.csv` |
+
+Run from `pipeline/`, in the folder that holds the v1 data files.
+
 ## Methods in one paragraph
 
 Each host gets the 10 nearest comparison stars inside a box in apparent magnitude, colour, absolute magnitude and ecliptic latitude (optionally [M/H]). Small leftover mismatches are removed with a within-set linear adjustment fitted on the comparison stars only. Uncertainties come from a two-way bootstrap over HEALPix sky regions, because nearby stars share Gaia's measurement quirks. Every test has a placebo in which look-alike stars pose as hosts; 12 of 13 placebos rejected at most 10% of the time.
