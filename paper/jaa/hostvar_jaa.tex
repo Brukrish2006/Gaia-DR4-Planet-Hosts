@@ -1,0 +1,442 @@
+%% Journal of Astrophysics and Astronomy (JAA) format.
+%% Running title (<= 50 characters, for the submission form): Planet hosts and look-alike stars in Gaia DR4
+%% Needs jaa.cls in the same folder. Figures: figs/*.pdf (pdflatex) or figs/*.eps (latex+dvips).
+\documentclass{jaa}
+\usepackage[round,authoryear]{natbib}
+\setcitestyle{aysep={}}
+\usepackage{graphicx}
+\usepackage{url}
+\usepackage{array}
+\usepackage{microtype}
+
+\newcommand{\dex}{\,dex}
+\newcommand{\pmu}{\,pm}
+\newcommand{\Pexo}{P_{\rm exo}}
+\newcommand{\Plow}{P_{\rm low}}
+\newcommand{\Msun}{M_\odot}
+\newcommand{\tabsize}{\fontsize{9}{11}\selectfont}
+
+\begin{document}\sloppy
+
+\title{Do planets change their host stars?\\ Rotation and activity of \textit{Gaia}~DR4 planet hosts\\ against matched look-alike stars}
+
+\author{HARSHA ADHIKARY\textsuperscript{1,*}}
+\affilOne{\textsuperscript{1}Indian Institute of Science, Bengaluru 560 012, India.\\}
+
+\twocolumn[{
+\maketitle
+\corres{harshaa@iisc.ac.in}
+
+\begin{abstract}
+Planet hosts in the Kepler field rotate more slowly than similar stars, which may reflect how planets are found, since transit and radial-velocity searches favour quiet stars. The fourth data release of \textit{Gaia} (DR4) offers a test: about two thousand planet candidates found from their stars' astrometric wobble, a method far less affected by stellar activity. We compare these hosts, and the known planet hosts, with ten matched look-alike stars each, using DR4 rotation periods, spot amplitudes and a chromospheric activity index, with uncertainties that allow for correlations across the sky. Every test has a placebo check, and eight were fixed in advance. We find no signal attributable to planets. Astrometric hosts rotate like their look-alikes ($+0.003$\dex), and stars with substellar companions are as active as stars with faint stellar companions ($-0.25$\pmu). The remaining differences have other causes. Light from an unresolved companion raises the activity index ($+1.92$\pmu{} across 226,369 binaries). Known hosts are slightly quieter than their look-alikes ($-0.62$\pmu), most strongly radial-velocity hosts. The larger spot amplitudes of Kepler-field hosts ($+0.17$\dex) belong to that part of the sky. Weaker astrometric orbits belong to more active stars ($+0.76$\pmu), opposite to our prediction.
+\end{abstract}
+
+\keywords{\textit{Gaia} DR4---exoplanet hosts---stellar rotation---stellar activity---astrometry.}
+
+}]
+
+\doinum{}
+\artcitid{\#\#\#\#}
+\volnum{000}
+\year{0000}
+\pgrange{1--}
+\setcounter{page}{1}
+\lp{11}
+
+\section{Introduction}
+
+Stars like the Sun spin, carry dark spots on their surfaces and show magnetic activity, which heats the gas just above the visible surface (the chromosphere). Whether stars with planets differ from stars without them in these respects has been studied mainly with the Kepler mission \citep{borucki2010}. \citet{sibony2022} compared 493 Kepler hosts with stars of the same effective temperature, mass, radius, metallicity and age, and found that the hosts rotate on average $1.63\pm0.40$\,d more slowly. \citet{binnenfeld2026a} repeated the test with \textit{Gaia}~DR3 stellar parameters and an updated planet list. For rotation periods shorter than 20\,d, the hosts' periods were about 14\% longer than those of the comparison stars. For the brightness variations that spots cause as a star rotates, \citet{mazeh2015} found larger amplitudes for cool Kepler hosts and smaller ones for hot hosts, and \citet{masuda2026} showed that the hot-star deficit disappears once apparent magnitude and other confounding factors are taken into account.
+
+Two explanations compete. In the \emph{physical} view, planets, or the processes that form them, change how their stars spin and how active they are. In the \emph{selection} view, planets are simply easier to find around quiet stars. Activity adds noise to radial-velocity (RV) measurements, which detect a planet through the star's motion towards and away from us \citep{saar1998,wright2005}, and spot-driven variability hides the shallow dips in brightness that reveal transiting planets. A TESS study of 264 known hosts concluded that planet detection favours stars with low variability \citep{simpson2023}. None of the earlier studies used planets found by a method that activity hardly affects.
+
+\textit{Gaia}'s fourth data release (DR4; \citealt{gaiadr4}) provides such a sample. Its exoplanet candidates \citep{sahlmann2026,gaiaexo2026} were found by astrometry: Gaia measures the small loop that a star traces on the sky as an orbiting companion pulls it around. Spots and the broadening of spectral lines barely affect this measurement. Spots do shift the centre of a star's light slightly, but models predict that the shift is small for Sun-like activity and reaches Gaia's precision only for the most active stars \citep{morris2018,sowmya2021,sowmya2022,deagan2026}. \citet{wang2026} combined TESS measurements of spot-driven variability in DR4 hosts with the inclinations of their orbits to study obliquity, the angle between a star's spin axis and its companion's orbit. Field stars entered that work only to supply periods for hosts without a measured one, not as a comparison group, so the question asked here remained open. DR4 also provides rotation periods and spot amplitudes for about 17 million stars \citep{distefano2026}, and a chromospheric activity index measured from the calcium (Ca\,\textsc{ii}) infrared triplet (IRT) lines in Gaia's RVS spectra \citep[method described for DR3 by][]{lanzafame2023}.
+
+We ask how much of any difference between hosts and other stars comes from detection selection and how much from physics. The key comparison is between known hosts, most of them found by transits or RVs, and Gaia's astrometric hosts. If only the known hosts differ from their look-alikes, selection is the simpler explanation. The first stage of our analysis (\S\S\ref{sec:rot}--\ref{sec:act}) compared both groups with ordinary field stars. Its results for astrometric hosts raised two questions, which a second, separately planned stage (\S\ref{sec:v2}) set out to answer. Does light from an unseen companion star bias the activity index? And are stars with substellar companions (giant planets and brown dwarfs) quieter than stars with faint stellar companions found by the same astrometric pipeline?
+
+The paper makes four contributions.
+\begin{enumerate}
+\item To our knowledge, it is the first comparison of Gaia's astrometric hosts with matched field stars in rotation and activity, and it finds no difference that can be attributed to planets.
+\item It shows that light from an unresolved companion raises the DR4 activity index, and that the catalogue's companion-mass limits follow limits on the companion's brightness. Both matter for any DR4 study of activity or of astrometric planet candidates.
+\item It compares stars found by different detection methods on one all-sky activity index. This reveals the signature of detection selection among known hosts, and a sky-position effect in the spot amplitudes of Kepler-field stars.
+\item It finds that stellar activity is related to how clearly an astrometric orbit is detected, which may matter for astrometric planet searches.
+\end{enumerate}
+
+\section{Data}\label{sec:data}
+
+All data come from the \textit{Gaia}~DR4 archive (\texttt{gaiadr4} schema) and the NASA Exoplanet Archive \citep{akeson2013,christiansen2025}, queried in December 2026. Table~\ref{tab:samples} lists the samples.
+
+\begin{itemize}
+\item \textbf{Brightness, colour and distance}: \texttt{gaia\_source} gives the apparent magnitude $G$; the colour $G_{\rm BP}-G_{\rm RP}$, where larger values mean redder, cooler stars; the parallax, which gives the distance; and RUWE, which measures how well a single-star model fits the star's motion on the sky \citep{lindegren2021}.
+\item \textbf{Rotation}: \texttt{vari\_rotation\_modulation} gives each star's rotation period and the amplitude of its brightness variation as spots turn in and out of view. Rows with a period of zero count as ``not detected''. Quality tiers (Gold, Silver, Bronze) follow \citet{distefano2026}. In the main analysis we remove periods within 1.5\,d of 30.9, 41.5 and 53.7\,d, which are false periods produced by Gaia's scanning pattern.
+\item \textbf{Activity}: \texttt{ap\_emission.activityindex} measures extra emission in the cores of the three Ca\,\textsc{ii} infrared lines, as the excess equivalent width $\Delta{\rm EW}_{\rm IRT}$ above a model spectrum of a non-active star \citep{lanzafame2023,creevey2026}. Larger values mean a more active star. The catalogue gives the index in nm; we quote differences in picometres (1\pmu{} $=10^{-3}$\,nm). DR4 also publishes the corresponding excess flux $R'_{\rm IRT}$ (\texttt{activityflux}), which we did not use.
+\item \textbf{Metallicity}: the abundance of elements heavier than helium, [M/H], from two Gaia pipelines, GSP-Spec \citep{recio2023} and GSP-Phot \citep{andrae2023}.
+\item \textbf{Astrometric orbits and masses}: \texttt{gaia\_exoplanet\_\allowbreak candidates} (9,581 hosts); \texttt{nss\_two\_\allowbreak body\_\allowbreak orbit}, which gives the type, period and significance of each orbit, roughly the size of the orbit divided by its uncertainty \citep{arenou2026}; and \texttt{nss\_masses}, which gives the primary star's mass $m_1$, lower and upper limits on the companion's mass ($m_2^{\rm lo}$, $m_2^{\rm up}$), the flux ratio $f$ (the companion's brightness divided by the primary's), and the probabilities $\Pexo$ and $\Plow$ that the companion is lighter than 20 or 80 Jupiter masses \citep{holl2023,arenou2023}.
+\item \textbf{Known planets}: the \texttt{pscomppars} table of the NASA Exoplanet Archive, cross-matched by DR4 source identifier. Giant planets have $M>100\,M_\oplus$ or $R>8\,R_\oplus$; hot Jupiters are giant planets with orbital periods under 10\,d.
+\end{itemize}
+
+All stars have $G<17.6$ and a parallax more than ten times its uncertainty. Comparison stars also have RUWE $<1.4$, which removes many stars with unseen companions; we do not apply this cut to astrometric hosts, whose orbital motion raises RUWE. Comparison stars come from 200 randomly placed sky patches covering about 2\% of the sky, plus 100 larger patches for bright stars ($G<11$, about 10\% of the sky). We drew them as ranges of \texttt{source\_id}, which encodes a star's position on the HEALPix sky grid at level 12 \citep{gorski2005}. All known and candidate hosts, and in the second stage every star with a two-body orbit, are removed from the comparison stars.
+
+\begin{table*}[!t]
+\centering
+\caption{Samples after quality cuts. Stage-2 samples include only FGK stars ($0.55\le G_{\rm BP}-G_{\rm RP}\le1.60$) with an activity index.}
+\label{tab:samples}
+\tabsize
+\begin{tabular}{lrl}
+\topline
+Sample & Stars & Role \\
+\midline
+\multicolumn{3}{l}{\textit{Stage 1}}\\
+Known planet hosts (NASA Exoplanet Archive) & 3,972 & main test \\
+\quad of which with an activity index & 2,794 & activity test \\
+Gaia astrometric hosts, $\Pexo>0.5$ & 2,044 & astrometric-host test \\
+All-sky comparison pool & 1,942,231 & look-alikes \\
+Kepler-field comparison pool & 1,556,706 & sky test \\
+Comparison stars with an activity index & 85,507 & activity look-alikes \\
+\midline
+\multicolumn{3}{l}{\textit{Stage 2}}\\
+S-sub: astrometric hosts, $\Plow>0.5$, near the main sequence & 2,481 & substellar hosts \\
+S-dark: other orbits, $0.08\le m_2^{\rm lo}/\Msun\le0.30$, near the main sequence & 46,403 & faint stellar companions \\
+S-lum: astrometric orbits with a catalogue flux ratio & 226,369 & companion-light test \\
+Comparison stars (single main-sequence subset for H7) & 82,999 (24,816) & look-alikes \\
+\hline
+\end{tabular}
+\end{table*}
+
+\section{Methods}\label{sec:methods}
+
+\subsection{Comparing each host with look-alike stars}
+Each host is compared with its $K=10$ most similar comparison stars, which we call look-alikes. Similarity is judged on four quantities $\mathbf{x}$: the apparent magnitude $G$; the colour $G_{\rm BP}-G_{\rm RP}$; the absolute magnitude $M_G$, the brightness a star would have at a standard distance, which separates dwarfs from giants; and the sine of the ecliptic latitude, included because Gaia's scanning pattern depends on it. Look-alikes must lie within $s=(0.25, 0.05, 0.30, 0.15)$ of the host in these four quantities, with the magnitude tolerance doubled for $G<11$. Hosts with fewer than ten look-alikes are dropped. Some checks also match on [M/H], within 0.15\dex. The estimated difference is
+\begin{equation}
+\Delta = \frac{1}{N}\sum_{i=1}^{N}\Big[\tilde y_i - \frac{1}{K}\sum_{k=1}^{K}\tilde y_{ik}\Big],
+\qquad \tilde y = y - \hat{\boldsymbol\beta}^{\top}\mathbf{x}/\mathbf{s},
+\end{equation}
+where $y$ is the logarithm of the rotation period ($\log_{10}P_{\rm rot}$), the logarithm of the spot amplitude ($\log_{10}A$) or the activity index. The correction term removes the small mismatches left between a host and its look-alikes: the slopes $\hat{\boldsymbol\beta}$ describe how $y$ changes with $\mathbf{x}$ among the look-alikes alone \citep{abadie2011}. For rotation and spot amplitude, a host with a measured period is compared only with look-alikes that also have one (a \emph{detection-matched} design). For activity, each host with an index is compared with look-alikes that have one.
+
+Rotation and amplitude differences are given in dex, the logarithm of a ratio: $+0.056$\dex{} means periods about 14\% longer. Activity differences are given in picometres (pm).
+
+\subsection{Uncertainties and checks}
+Stars close together on the sky share Gaia's scanning pattern, crowding and dust, so their measurements are not independent. Treating them as independent would make the uncertainties too small. We therefore use a two-way cluster bootstrap \citep{cameron2011}. The sky is divided into 768 regions of about 54\,deg$^2$ (HEALPix level 3). Whole regions are resampled, separately for hosts and for comparison stars, and the result is recomputed each time; when two groups are compared, both use the same draw. We quote 95\% intervals and $p$-values from the bootstrap standard error over 1,000 resamples. In tests on simulated data with sky-correlated noise and no real effect, an ordinary permutation test reported a false detection in 27--33\% of runs; the cluster bootstrap did so in 0--7\%.
+
+Each analysis also has a placebo test. One look-alike per host takes the host's place and is removed from the comparison pool, and the analysis is rerun. These stand-in hosts have nothing special about them, so a fair method should find a difference at $p<0.05$ in about 5\% of trials; we require 10\% or fewer.
+
+\subsection{Two stages, each planned in advance}\label{sec:prereg}
+The rotation tests of stage 1 were fixed on 20 December 2026, before any host results were seen:
+\begin{itemize}
+\item H1, the primary test: do known hosts without hot Jupiters rotate more slowly than their look-alikes?
+\item H2: the same question for Gaia's astrometric hosts.
+\item H3: do hot-Jupiter hosts rotate faster, as tidal spin-up predicts?
+\item H4: do hosts of transiting planets (H4a) and hosts of RV planets without transits (H4b) differ?
+\item H5: do hosts have larger spot amplitudes at a given rotation period?
+\end{itemize}
+Three analyses were added after earlier results had been seen and are labelled as such: the detection-matched design, the Kepler sky test and the activity comparison (H6). Before the activity checks ran, we wrote down a rule for when H6 would count as confirmed.
+
+The stage-2 plan was committed to the public repository on 22 December 2026, before any stage-2 data were downloaded, and the stage-1 code and results were frozen under a version tag. Seven changes were made while testing the code on simulated data, and two after a first look at catalogue columns only (no activity values), before any test was run. All are dated in the plan. The most important concerned the main-sequence ridge, the typical $M_G$ of ordinary hydrogen-burning stars at each colour. Built from all comparison stars, the ridge came out 0.6\,mag too bright at the Sun's colour ($M_G=4.08$ at $G_{\rm BP}-G_{\rm RP}=0.82$, against the Sun's 4.67), because a sample limited by apparent brightness over-represents luminous evolved stars. Built from the 34,569 comparison stars within 200\,pc, it gives 4.61.
+
+\subsection{Stage-2 tests}\label{sec:v2design}
+A companion star adds light, so an unresolved binary looks brighter than a single star of the same colour. We measure this with the overluminosity $\delta M_G$, a star's $M_G$ minus the main-sequence ridge at its colour. Negative values mean brighter than a single star; an equal-mass twin sits near $-0.75$\,mag. The three tests are:
+\begin{itemize}
+\item \textbf{H7 (companion light).} Among binaries with a catalogue flux ratio (S-lum), we split the systems into thirds by $f$ (boundaries at 0.002 and 0.042) and compute $D_7=\Delta_{\rm top}-\Delta_{\rm bottom}$, the difference between the third with the brightest companions and the third with the faintest. Look-alikes are single main-sequence stars ($|\delta M_G|<0.3$) matched on colour, distance and ecliptic latitude. We do not match on $G$ or $M_G$, because that would select look-alikes that are themselves over-bright. If companion light raises the index, $D_7>0$.
+\item \textbf{H8 (substellar versus faint stellar companions).} S-sub and S-dark (Table~\ref{tab:samples}; both with $\delta M_G\ge-0.5$) were found by the same astrometric pipeline. Because some orbits are easier to detect than others, we compare the two groups at equal detection difficulty. Both are split into thirds of orbit significance (boundaries set on S-sub; S-dark stars outside S-sub's range are dropped) and averaged with S-sub's weights across the thirds: $D_8=\Delta_w(\text{S-sub})-\Delta_w(\text{S-dark})$. If substellar companions make their stars quieter, $D_8<0$.
+\item \textbf{H9 (detection selection).} In S-sub and S-dark together, $D_9=\Delta_{\rm low}-\Delta_{\rm high}$ compares the least and the most significant thirds of orbits. If astrometric detection near its threshold favours quiet stars, the plan predicted $D_9<0$.
+\end{itemize}
+A test counted as positive only if four conditions held: its 95\% interval excluded zero; its $p$-value, corrected for testing three hypotheses with the Holm method, was below 0.05; its placebo found a difference in at most 10\% of 100 trials; and it kept its sign, with an interval excluding zero, when GSP-Spec [M/H] was added to the matching. In stage 2 the hosts outnumber the comparison stars, so each H7 and H9 placebo trial uses a random subset of hosts no larger than 10\% of the comparison pool. The H8 placebo shuffles the S-sub and S-dark labels within each significance third.
+
+\section{Results}\label{sec:results}
+
+\subsection{Placebo checks}
+The placebo tests behave as a fair method should. Twelve of the thirteen stage-1 placebo rates are at or below 10\%; the exception (11\%) is a detection-rate test that no conclusion relies on. In the detection-matched period test, the placebo for stars like the known hosts passes (10\%) but shows a mean offset of $-0.083$\dex. Offsets of that size in known-host samples are therefore within the method's own systematic error. The stage-2 placebos found a difference in 5\% (H7), 1\% (H8) and 4\% (H9) of trials.
+
+\subsection{Rotation period and spot amplitude}\label{sec:rot}
+The pre-registered rotation tests, which use Gold and Silver periods with the scanning aliases removed, were inconclusive. The main reason is that only 25 known hosts without hot Jupiters have such periods. H1 gives $+0.065$ [$-0.184$, $+0.314$]\dex, H2 $-0.006$ [$-0.115$, $+0.104$]\dex{} ($n=144$) and H4a $+0.081$ [$-0.151$, $+0.313$]\dex{} ($n=24$); H4b and H5 had no usable matched sets. H3 gave $+0.42$ [$+0.21$, $+0.64$]\dex, which means slower rotation, the opposite of tidal spin-up. However, each host in that test had only about one look-alike with a detected period. In the detection-matched design, using all tiers, the H3 offset falls to $+0.055$ [$-0.071$, $+0.181$]\dex.
+
+With the detection-matched design and all tiers (Fig.~\ref{fig:rot}), no sample shows a significant period difference. Gaia's astrometric hosts with $\Pexo>0.5$ give $+0.003$ [$-0.065$, $+0.072$]\dex{} ($n=216$). This rules out periods longer by more than about 18\%, but not the Kepler-based offset of $+0.056$\dex{} \citep{binnenfeld2026a}. Known hosts without hot Jupiters give $+0.094$ [$-0.054$, $+0.242$]\dex.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics{figs/fig2_rotation_amplitude}
+\caption{Rotation period (a) and spot amplitude (b) of hosts compared with their look-alikes, using all period tiers and comparing hosts only with look-alikes that also have a detected period. Points: mean difference, host minus look-alikes; bars: 95\% sky-cluster bootstrap intervals; $n$: matched hosts. Blue: known hosts; orange: Gaia astrometric hosts. The two Kepler-field rows come from the sky test (\S\ref{sec:kepler}, HEALPix level-5 regions). Dashed line: the Kepler-based offset of \citet{binnenfeld2026a} ($+0.056$\dex). No sample differs significantly in period.}
+\label{fig:rot}
+\end{figure*}
+
+\subsection{Spot amplitudes in the Kepler field}\label{sec:kepler}
+Known hosts in the Kepler field show larger spot amplitudes than look-alikes drawn from the whole sky ($+0.171$ [$+0.081$, $+0.262$]\dex, $p=0.0002$). This excess does not come from the planets (Fig.~\ref{fig:kepler}). Ordinary Kepler-field stars that resemble the hosts show almost the same excess against the same all-sky look-alikes, $+0.166$\dex{} (standard deviation 0.045 over 30 random draws). When the hosts are compared with look-alikes from the Kepler field itself, their excess falls to $+0.018$ [$-0.060$, $+0.097]$\dex. The excess therefore belongs to that region of the sky in DR4. The period offset is the same in both comparisons ($+0.08$\dex) and is not significant ($n=115$).
+
+\begin{figure*}[!t]
+\centering
+\includegraphics{figs/fig3_kepler_sky_test}
+\caption{Kepler sky test for known hosts without hot Jupiters. A: hosts against all-sky look-alikes; B: hosts against Kepler-field look-alikes (95\% intervals). C: ordinary Kepler-field stars that resemble the hosts, against all-sky look-alikes (mean and $\pm1$ standard deviation over 30 draws). In amplitude (b), C reproduces A, so the excess in A comes from that patch of sky, not from the planets.}
+\label{fig:kepler}
+\end{figure*}
+
+\subsection{Activity of known hosts}\label{sec:act}
+Known hosts without hot Jupiters are slightly less active than their look-alikes (H6): $-0.62$ [$-1.11$, $-0.14$]\pmu{} ($p=0.012$, $n=852$; Fig.~\ref{fig:act}, Table~\ref{tab:act}). The difference is small, about 0.07 of the typical star-to-star spread in the index. It appears outside the Kepler field ($-0.94$\pmu) and not inside it ($-0.03$\pmu). It is largest for hosts of RV planets: with bright comparison stars from the whole sky added and [M/H] matched, these hosts lie $-2.60$ [$-3.57$, $-1.63$]\pmu{} below their look-alikes ($n=134$).
+
+Known hosts are more metal-rich than their look-alikes by 0.08\dex{} in GSP-Spec [M/H], as expected from the known link between giant planets and metallicity \citep{fischer2005}. Matching on [M/H] reduces the deficit to $-0.48$ [$-0.96$, $+0.01$]\pmu{} ($p=0.057$). Outside the Kepler field it stays at $-0.85$\pmu{} ($p=0.004$). The stage-1 decision rule required the interval for all hosts to exclude zero, so the deficit counts as not confirmed.
+
+Gaia's astrometric hosts are, as a group, \emph{more} active than their look-alikes ($+0.69$ [$+0.24$, $+1.14$]\pmu{} after [M/H] matching). In stage 1 this excess grew with the catalogue's upper limit on companion mass, while the third of hosts with the lowest limits was less active ($-0.82$ [$-1.31$, $-0.34$]\pmu). These two patterns motivated stage 2.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics{figs/fig4_activity}
+\caption{Activity index, host minus look-alikes (stage 1). Open circles: matching on $G$, colour, $M_G$ and ecliptic latitude; filled circles: GSP-Spec [M/H] added. Bars: 95\% sky-cluster bootstrap intervals; $n$: matched hosts without/with [M/H]. *For hosts of RV planets (no hot Jupiter), both points use a comparison pool extended with bright stars from the whole sky ($G<9.5$). Known hosts lie below zero, most clearly RV hosts; astrometric hosts lie above it.}
+\label{fig:act}
+\end{figure*}
+
+\begin{table*}[!t]
+\centering
+\caption{Activity of known hosts and astrometric hosts in stage 1, host minus look-alikes. Differences in pm; 95\% sky-cluster bootstrap intervals.}
+\label{tab:act}
+\tabsize
+\begin{tabular}{llcrr}
+\topline
+Matching & Sample & $\Delta$ activity (pm) & $p$ & $n$ \\
+\midline
+baseline & known hosts, no hot Jupiters & $-0.62$ [$-1.11$, $-0.14$] & 0.012 & 852 \\
+ & \quad outside Kepler field & $-0.94$ [$-1.52$, $-0.36$] & 0.001 & 548 \\
+ & \quad Kepler field & $-0.03$ [$-0.82$, $+0.77$] & 0.95 & 304 \\
+ & hot-Jupiter hosts & $-0.01$ [$-0.71$, $+0.68$] & 0.97 & 423 \\
++ [M/H] (GSP-Spec) & known hosts, no hot Jupiters & $-0.48$ [$-0.96$, $+0.01$] & 0.057 & 591 \\
+ & \quad outside Kepler field & $-0.85$ [$-1.43$, $-0.28$] & 0.004 & 390 \\
+bright pool + [M/H] & RV planet, no hot Jupiter & $-2.60$ [$-3.57$, $-1.63$] & $<10^{-4}$ & 134 \\
++ [M/H] (GSP-Spec) & Gaia astrometric, $\Pexo>0.5$ & $+0.69$ [$+0.24$, $+1.14$] & 0.003 & 919 \\
+\hline
+\end{tabular}
+\end{table*}
+
+\subsection{What sets the activity of astrometric hosts}\label{sec:v2}
+
+\textbf{What the companion-mass limits mean.} Before running any test, we checked how the catalogue's companion-mass limits behave. For most astrometric hosts, the lower limit corresponds to a dark companion that adds no light, and the upper limit to the brightest companion the photometry allows, usually a twin as bright as the primary ($f_{\rm up}=1$). The upper limit therefore follows the primary star's own mass (Spearman rank correlation $\rho=+0.61$ over 5,132 hosts), so the stage-1 thirds of $m_2^{\rm up}$ partly sorted stars by primary mass rather than by companion mass. The archive describes the two limits as the 16th and 84th percentiles of the companion mass, which is not how they behave for astrometric orbits.
+
+\textbf{Results.} Table~\ref{tab:v2} and Fig.~\ref{fig:v2} give the three tests.
+\begin{itemize}
+\item \textbf{H7.} The activity index rises with the companion's flux ratio: $D_7=+1.92$ [$+1.78$, $+2.06$]\pmu, almost unchanged with [M/H] matching ($+1.86$\pmu). Systems in the brightest third ($f>0.042$) lie $+1.25$\pmu{} above single main-sequence look-alikes. The faintest and middle thirds lie about $-0.65$\pmu{} below them, which the plan did not predict.
+\item \textbf{H8.} Substellar hosts are slightly more active than their look-alikes ($+0.87$ [$+0.49$, $+1.26$]\pmu), and so are hosts of faint stellar companions ($+1.12$ [$+0.92$, $+1.32$]\pmu). At equal orbit significance the two groups do not differ: $D_8=-0.25$ [$-0.66$, $+0.16$]\pmu{} ($-0.03$\pmu{} with [M/H]). The test would have detected a difference of about 0.58\pmu{} 80\% of the time. The quieter subgroup of stage 1 ($-0.82$\pmu) does not appear with the new definitions: all 1,723 matched substellar hosts give $+0.84$ [$+0.46$, $+1.22$]\pmu.
+\item \textbf{H9.} Hosts of the least significant orbits are \emph{more} active than hosts of the most significant ones: $D_9=+0.76$ [$+0.55$, $+0.97$]\pmu, or $+0.36$ [$+0.16$, $+0.55$]\pmu{} with GSP-Spec [M/H] and $+0.49$\pmu{} with GSP-Phot. The sign is opposite to the plan's prediction.
+\end{itemize}
+
+By the pre-registered rule, H7 and H9 are positive and H8 is not. The plan's table of expected outcomes has no entry for H9 with this sign, so its verdict on the stage-1 deficit is ``inconclusive''. Its verdict on the stage-1 excess is that H7 is positive, but with an unpredicted offset in the lower two thirds. We report these verdicts as they stand and discuss the numbers below.
+
+Among the secondary results, systems with orbital periods under 10\,d are 16--21\pmu{} more active than longer-period systems with the same flux ratio (189 to 273 systems per third). This is expected: tides make the stars in such close pairs spin fast, and fast rotators are active \citep{lanzafame2023}. Of eight robustness variants of H8, two give a negative $D_8$ (stars with $G<11$: $-1.09$ [$-1.69$, $-0.49$]\pmu; a main-sequence cut at $-0.75$\,mag instead of $-0.5$\,mag: $-0.50$ [$-0.86$, $-0.13$]\pmu); the others are consistent with zero. $D_9$ is positive in all nine of its variants.
+
+\begin{table*}[!t]
+\centering
+\caption{Stage-2 tests, in pm. Holm $p$ is corrected for testing three hypotheses; placebo is the share of 100 trials with $p<0.05$; ``With [M/H]'' adds GSP-Spec [M/H] to the matching.}
+\label{tab:v2}
+\tabsize
+\begin{tabular}{lcccccc}
+\topline
+Test & Estimate & 95\% interval & Holm $p$ & Placebo & With [M/H] & Positive \\
+\midline
+$D_7$, top $-$ bottom third of $f$ & $+1.92$ & [$+1.78$, $+2.06$] & $<10^{-4}$ & 0.05 & $+1.86$ [$+1.73$, $+1.99$] & yes \\
+$D_8$, substellar $-$ faint stellar & $-0.25$ & [$-0.66$, $+0.16$] & 0.23 & 0.01 & $-0.03$ [$-0.47$, $+0.42$] & no \\
+$D_9$, least $-$ most significant & $+0.76$ & [$+0.55$, $+0.97$] & $<10^{-4}$ & 0.04 & $+0.36$ [$+0.16$, $+0.55$] & yes \\
+\hline
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics{figs/fig5_v2_tests}
+\caption{Stage-2 tests. (a) Activity index of binaries with a catalogue flux ratio, compared with single main-sequence look-alikes, in thirds of the flux ratio $f$ (H7; $n=44{,}595$, $45{,}052$ and $36{,}804$): only the third with the brightest companions lies above zero. (b) Substellar hosts ($n=1{,}664$) and hosts of faint stellar companions ($n=35{,}693$), each compared with its look-alikes and weighted to the same mix of orbit significance (H8): the two agree. (c) The three contrasts with baseline matching (filled) and with GSP-Spec [M/H] added (open). Bars: 95\% sky-cluster bootstrap intervals; $n$: matched hosts. In (c), $D_7$ uses 36,804 and 44,595 hosts, $D_8$ 1,664 and 35,693, and $D_9$ 14,782 and 14,631.}
+\label{fig:v2}
+\end{figure*}
+
+\section{Practical notes for users of DR4}\label{sec:issues}
+\begin{enumerate}
+\item \textbf{Sky position changes the measured spot amplitudes.} In the Kepler field, DR4 spot amplitudes are about 0.17\dex{} higher than for similar stars elsewhere (\S\ref{sec:kepler}). Host samples that cluster on the sky need comparison stars from the same region, and uncertainties that allow for correlations across the sky.
+\item \textbf{Companion light raises the activity index.} The index of an unresolved binary rises with its flux ratio (\S\ref{sec:v2}). Comparisons that involve binaries or astrometric candidates should match on, or cut by, companion brightness.
+\item \textbf{The companion-mass limits are brightness limits.} For astrometric orbits, \texttt{m2\_lower} and \texttt{m2\_upper} follow \texttt{fluxratio\_lower} (usually 0) and \texttt{fluxratio\_upper} (usually 1), not the percentiles the archive describes, and \texttt{m2\_upper} follows the primary's mass.
+\item \textbf{Known hosts have many rows with a period of zero} in \texttt{vari\_rotation\_modulation} (54\% of matched known hosts, against 4\% of their look-alikes). Counting these as detections creates a false difference between hosts and other stars.
+\item \textbf{A main-sequence ridge built from a magnitude-limited sample is too bright,} by about 0.6\,mag at solar colours; a distance-limited subset (here, stars within 200\,pc) fixes it.
+\item \textbf{Archive results can be silently cut off} at the server's row limit, with only a warning in the client software; queries should check for this and be split.
+\end{enumerate}
+
+\section{Discussion}\label{sec:discussion}
+
+Table~\ref{tab:all} lists every test of both stages and what it found. Of the eight tests fixed in advance, two are positive (H7, H9), two found no difference with useful precision (H2, H8), one did not support its prediction (H3), and three were left undecided because too few rotation periods were available (H1, H4, H5). Of the two analyses added later, the Kepler sky test gave a clear answer and H6 did not meet its decision rule.
+
+\begin{table*}[!t]
+\centering
+\caption{All tests at a glance. Rotation results in dex, activity in pm; 95\% sky-cluster bootstrap intervals.}
+\label{tab:all}
+\tabsize
+\begin{tabular}{@{}l >{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}p{6.6cm} >{\raggedright\arraybackslash}p{4.4cm}@{}}
+\topline
+Test & Question & Result & Outcome \\
+\midline
+\multicolumn{4}{@{}l}{\textit{Stage 1, fixed before host results were seen}} \\
+H1 & Do known hosts (no hot Jupiters) rotate more slowly? & $+0.065$ [$-0.18$, $+0.31$], $n=25$ & Undecided: too few good periods \\
+H2 & Do astrometric hosts rotate more slowly? & $-0.006$ [$-0.12$, $+0.10$]; all tiers $+0.003$ [$-0.065$, $+0.072$], $n=216$ & No offset; above 18\% excluded \\
+H3 & Do hot-Jupiter hosts rotate faster? & $+0.42$ [$+0.21$, $+0.64$]; detection-matched $+0.055$ [$-0.07$, $+0.18$] & Not supported; the sign came from sparse sets \\
+H4 & Do transit and RV hosts differ? & H4a $+0.081$ [$-0.15$, $+0.31$]; H4b no matched sets & Not testable \\
+H5 & Larger spot amplitude at fixed period? & No usable matched sets & Not testable \\
+\midline
+\multicolumn{4}{@{}l}{\textit{Stage 1, added after results were seen}} \\
+H6 & Are known hosts less active? & $-0.62$ [$-1.11$, $-0.14$]; + [M/H] $-0.48$ [$-0.96$, $+0.01$]; RV hosts $-2.60$ [$-3.57$, $-1.63$] & Not confirmed by its rule; pattern fits detection selection \\
+Kepler & Is the Kepler-field amplitude excess a planet effect? & $+0.171$ against all-sky look-alikes; $+0.018$ [$-0.06$, $+0.10$] against Kepler-field ones & No: a sky-position systematic of DR4 \\
+\midline
+\multicolumn{4}{@{}l}{\textit{Stage 2, fixed before stage-2 data were downloaded}} \\
+H7 & Does activity rise with companion light? & $+1.92$ [$+1.78$, $+2.06$] & Positive \\
+H8 & Are substellar hosts different from hosts of faint stars? & $-0.25$ [$-0.66$, $+0.16$] & Null; no planet-specific signal \\
+H9 & Does detection favour quiet stars? & $+0.76$ [$+0.55$, $+0.97$] & Positive, opposite to the predicted sign \\
+\hline
+\end{tabular}
+\end{table*}
+
+\textbf{Known hosts and detection selection.} The lower activity of known hosts fits detection selection. It is largest for RV hosts, and RV surveys prefer chromospherically quiet targets because activity adds noise to RV measurements \citep{saar1998,wright2005}. It is absent in the Kepler field, where Kepler's high photometric precision made the preference for quiet stars weaker, and present for transit hosts elsewhere, in line with \citet{simpson2023}. About a quarter of the deficit follows the hosts' higher metallicity. That part may be physical, or it may come from how the index uses model spectra \citep{lanzafame2023}. That RV hosts are quiet is expected. What is new is the side-by-side comparison of stars found by different methods, on one all-sky index and against matched look-alikes.
+
+\textbf{No planet-specific signal among astrometric hosts.} Gaia's substellar hosts rotate like their look-alikes. They are also as active as hosts of faint stellar companions found by the same pipeline at the same orbit significance. Both groups are slightly more active than single field stars. The quieter subgroup seen in stage 1 does not reappear, and the catalogue column used to define it follows the primary's mass rather than the companion's. We therefore find no sign that stars with substellar companions are intrinsically quieter, down to about 0.6\pmu{} in the activity index. These companions are giant planets and brown dwarfs at 1--3\,au from their stars, so the result limits a planet effect for that population. It does not directly test the Kepler result, which concerns mostly small planets close to their stars.
+
+\textbf{Companion light.} The index measures how much the cores of the calcium lines are filled in compared with a model of a single, inactive star. A companion can fill them in two ways: its own light adds flux in the line cores, and two sets of lines slightly shifted against each other look shallower than one. Stellar parameters fitted to the blended spectrum also shift the model used for comparison. The rise of $D_7$ with flux ratio fits this picture. The small deficit of binaries with faint companions was not predicted. One possibility is that spectroscopic orbits, which about two thirds of these solutions include, are easier to measure for quiet stars, but we have not tested this.
+
+\textbf{Activity and orbit significance (exploratory).} The plan expected the least significant orbits to belong to the quietest stars, if detection close to the threshold favoured quiet stars. The opposite came out: among hosts of dark companions, active stars have less significant orbits. Three explanations are possible.
+
+First, low-significance orbits are the least reliable part of the catalogue. The DR4 binary processing treats orbits below its significance threshold as more affected by noise, and some false orbits remain at particular periods \citep{arenou2026}. Stellar variability could produce such false orbits more often around active stars. However, the effect is as large for AstroSpectroSB1 solutions, whose orbits are fitted to both astrometry and radial velocities ($+0.91$ [$+0.48$, $+1.34$]\pmu), as for orbits from astrometry alone ($+0.71$ [$+0.48$, $+0.95$]\pmu). False orbits are therefore unlikely to explain all of it.
+
+Second, metallicity: matching on [M/H] halves the effect.
+
+Third, spots may add noise to the astrometry. A given orbit would then stand out less clearly around an active star, so active stars would collect at low significance among the orbits that are detected. Models predict that spot-induced shifts reach Gaia's precision only for active, fast-rotating stars \citep{morris2018,sowmya2021,sowmya2022}, and that they stay below the signal of Earth-like planets around Sun-like stars \citep{deagan2026}. Among M dwarfs within 15\,pc, \citet{destriez2026} found no clear trend between chromospheric activity and astrometric excess. Our sample differs: FGK stars with fitted orbits, compared with matched look-alikes.
+
+Because this reading came after the result, we present it as a lead, not a finding. A separately planned test should come next, for example of activity against the astrometric residuals of single stars.
+
+\textbf{Limitations.}
+\begin{itemize}
+\item In stage 1, the detection-matched design, the Kepler sky test and the activity analysis were defined after earlier results had been seen, and we applied no formal correction for testing their roughly 30 variants.
+\item Stage 2 reused the host stars of stage 1. Its independence comes from new comparison groups and definitions fixed in advance, not from new hosts.
+\item The activity effects are small: fractions of a picometre, against a star-to-star spread of about 9.5\pmu. They describe populations, not individual stars.
+\item We use the excess equivalent width rather than the excess flux $R'_{\rm IRT}$, so the same chromospheric emission gives slightly different values at different temperatures. Matching on colour, magnitude and, in checks, [M/H] removes most of this dependence, but a repeat with $R'_{\rm IRT}$ would be a useful check.
+\item The least significant third of orbits may include solutions that the DR4 processing flags as poorly constrained \citep{arenou2026}; we did not repeat H9 without them.
+\item Some comparison stars may host undetected planets, which would weaken any real difference.
+\item Some astrometric candidates are probably near-equal-mass binaries \citep{marcussen2023,baileryjones2026}; the main-sequence cut removes the brightest of these but not all.
+\end{itemize}
+
+\section{Conclusions}
+\begin{enumerate}
+\item We find no signal that can be attributed to planets in \textit{Gaia}~DR4. Astrometric hosts rotate like matched field stars, which limits any period difference to $\lesssim0.07$\dex{} (about 18\%), and substellar hosts are as active as hosts of faint stellar companions found by the same pipeline, to within about 0.6\pmu.
+\item Light from an unresolved companion raises the DR4 activity index, and the companion-mass limits in \texttt{nss\_masses} follow limits on the companion's brightness. Studies of activity in binaries and astrometric candidates need to account for both.
+\item Known hosts are slightly less active than their look-alikes, most strongly RV hosts and not at all in the Kepler field, as expected if planet searches favour quiet stars.
+\item The larger spot amplitudes of Kepler-field hosts come from that region of the sky in DR4, not from the planets; host studies need comparison stars from the same region.
+\item Exploratory: less significant astrometric orbits belong to more active stars. This may mean that activity affects astrometric detection in DR4, which deserves its own test.
+\end{enumerate}
+
+\section*{Data and code availability}
+All inputs are public (\textit{Gaia}~DR4 archive; NASA Exoplanet Archive). The pipeline, run logs, result tables, both analysis plans with their dated amendments, and the figure scripts are at \url{https://github.com/Brukrish2006/Gaia-DR4-Planet-Hosts}. Stage 1 is frozen under the tag \texttt{v1.0}; the stage-2 plan is \texttt{docs/PLAN\_v2.md}. A preprint of this paper is archived at Zenodo, \url{https://doi.org/10.5281/zenodo.25553709}.
+
+\section*{Acknowledgements}
+This work has made use of data from the European Space Agency (ESA) mission \textit{Gaia} (\url{https://www.cosmos.esa.int/gaia}), processed by the \textit{Gaia} Data Processing and Analysis Consortium (DPAC, \url{https://www.cosmos.esa.int/web/gaia/dpac/consortium}). Funding for the DPAC has been provided by national institutions, in particular the institutions participating in the \textit{Gaia} Multilateral Agreement. This research has made use of the NASA Exoplanet Archive, which is operated by the California Institute of Technology, under contract with the National Aeronautics and Space Administration under the Exoplanet Exploration Program. The analysis used Astropy \citep{astropy2022}, pyvo, NumPy, pandas, SciPy \citep{virtanen2020} and Matplotlib. The analysis code and a first draft of this manuscript were prepared with the assistance of an AI model (Claude, Anthropic).
+
+
+\begin{theunbibliography}{}
+\vspace{-1.5em}
+
+\bibitem[Abadie \& Imbens(2011)]{abadie2011}
+Abadie A., Imbens G. W. 2011, J. Bus. Econ. Stat., 29, 1
+
+\bibitem[Akeson {\em et al.}(2013)]{akeson2013}
+Akeson R. L., Chen X., Ciardi D. {\em et al.} 2013, PASP, 125, 989
+
+\bibitem[Andrae {\em et al.}(2023)]{andrae2023}
+Andrae R., Fouesneau M., Sordo R. {\em et al.} 2023, A\&A, 674, A27
+
+\bibitem[Arenou {\em et al.}(2023)]{arenou2023}
+Gaia Collaboration, Arenou F., Babusiaux C. {\em et al.} 2023, A\&A, 674, A34
+
+\bibitem[Arenou {\em et al.}(2026)]{arenou2026}
+Arenou F., Panuzzo P., Leclerc N. {\em et al.} 2026, Gaia DR4: Astrometric binary processing, arXiv:2612.04623
+
+\bibitem[Astropy Collaboration {\em et al.}(2022)]{astropy2022}
+Astropy Collaboration, Price-Whelan A. M., Lim P. L. {\em et al.} 2022, ApJ, 935, 167
+
+\bibitem[Bailer-Jones \& Kreidberg(2026)]{baileryjones2026}
+Bailer-Jones C. A. L., Kreidberg L. 2026, A\&A, 708, A249
+
+\bibitem[Binnenfeld {\em et al.}(2026)]{binnenfeld2026a}
+Binnenfeld A., Sussholz A., Faigler S., Mazeh T. 2026, MNRAS, 553, stag2119
+
+\bibitem[Borucki {\em et al.}(2010)]{borucki2010}
+Borucki W. J., Koch D., Basri G. {\em et al.} 2010, Science, 327, 977
+
+\bibitem[Cameron {\em et al.}(2011)]{cameron2011}
+Cameron A. C., Gelbach J. B., Miller D. L. 2011, J. Bus. Econ. Stat., 29, 238
+
+\bibitem[Christiansen {\em et al.}(2025)]{christiansen2025}
+Christiansen J. L., McElroy D. L., Harbut M. {\em et al.} 2025, PSJ, 6, 186
+
+\bibitem[Creevey {\em et al.}(2026)]{creevey2026}
+Creevey O. L., Andrae R., Baudeau N. {\em et al.} 2026, Gaia Data Release 4: The astrophysical parameters, arXiv:2612.04802
+
+\bibitem[Deagan {\em et al.}(2026)]{deagan2026}
+Deagan C., Montet B. T., Tuthill P. {\em et al.} 2026, Astrometric exoplanet detection survives solar-like stellar contamination, arXiv:2605.18953
+
+\bibitem[Destriez {\em et al.}(2026)]{destriez2026}
+Destriez F., Lagrange A.-M., H\'ebrard G. {\em et al.} 2026, Searching for substellar companion candidates with Gaia. V. M dwarfs within 15 pc studied with absolute astrometry, radial velocities, and direct imaging, arXiv:2610.31006
+
+\bibitem[Distefano {\em et al.}(2026)]{distefano2026}
+Distefano E. {\em et al.} 2026, A\&A, in press, doi:10.1051/0004-6361/202663209
+
+\bibitem[Fischer \& Valenti(2005)]{fischer2005}
+Fischer D. A., Valenti J. 2005, ApJ, 622, 1102
+
+\bibitem[Gaia Collaboration(2026a)]{gaiadr4}
+Gaia Collaboration 2026a, Gaia Data Release 4: Content and properties, arXiv:2612.06191
+
+\bibitem[Gaia Collaboration(2026b)]{gaiaexo2026}
+Gaia Collaboration 2026b, Gaia Data Release 4: The exoplanet candidate catalogue, arXiv:2612.15775
+
+\bibitem[G\'orski {\em et al.}(2005)]{gorski2005}
+G\'orski K. M., Hivon E., Banday A. J. {\em et al.} 2005, ApJ, 622, 759
+
+\bibitem[Holl {\em et al.}(2023)]{holl2023}
+Holl B., Sozzetti A., Sahlmann J. {\em et al.} 2023, A\&A, 674, A10
+
+\bibitem[Lanzafame {\em et al.}(2023)]{lanzafame2023}
+Lanzafame A. C., Brugaletta E., Fr\'emat Y. {\em et al.} 2023, A\&A, 674, A30
+
+\bibitem[Lindegren {\em et al.}(2021)]{lindegren2021}
+Lindegren L., Klioner S. A., Hern\'andez J. {\em et al.} 2021, A\&A, 649, A2
+
+\bibitem[Marcussen \& Albrecht(2023)]{marcussen2023}
+Marcussen M. L., Albrecht S. H. 2023, AJ, 165, 266
+
+\bibitem[Masuda \& Dong(2026)]{masuda2026}
+Masuda K., Dong S. 2026, AJ, 172, 322
+
+\bibitem[Mazeh {\em et al.}(2015)]{mazeh2015}
+Mazeh T., Perets H. B., McQuillan A., Goldstein E. S. 2015, ApJ, 801, 3
+
+\bibitem[Morris {\em et al.}(2018)]{morris2018}
+Morris B. M., Agol E., Davenport J. R. A., Hawley S. L. 2018, MNRAS, 476, 5408
+
+\bibitem[Recio-Blanco {\em et al.}(2023)]{recio2023}
+Recio-Blanco A., de Laverny P., Palicio P. A. {\em et al.} 2023, A\&A, 674, A29
+
+\bibitem[Saar {\em et al.}(1998)]{saar1998}
+Saar S. H., Butler R. P., Marcy G. W. 1998, ApJ, 498, L153
+
+\bibitem[Sahlmann {\em et al.}(2026)]{sahlmann2026}
+Sahlmann J., Delisle J.-B., Holl B. {\em et al.} 2026, Gaia Data Release 4: Astrometric orbit determination for exoplanet discovery, arXiv:2612.02820
+
+\bibitem[Sibony {\em et al.}(2022)]{sibony2022}
+Sibony Y., Helled R., Feldmann R. 2022, MNRAS, 513, 2057
+
+\bibitem[Simpson {\em et al.}(2023)]{simpson2023}
+Simpson E. R., Fetherolf T., Kane S. R. {\em et al.} 2023, AJ, 166, 72
+
+\bibitem[Sowmya {\em et al.}(2021)]{sowmya2021}
+Sowmya K., N\`emec N.-E., Shapiro A. I. {\em et al.} 2021, ApJ, 919, 94
+
+\bibitem[Sowmya {\em et al.}(2022)]{sowmya2022}
+Sowmya K., N\`emec N.-E., Shapiro A. I. {\em et al.} 2022, ApJ, 934, 146
+
+\bibitem[Virtanen {\em et al.}(2020)]{virtanen2020}
+Virtanen P., Gommers R., Oliphant T. E. {\em et al.} 2020, Nat. Methods, 17, 261
+
+\bibitem[Wang(2026)]{wang2026}
+Wang X.-Y. 2026, Stellar obliquities from giant planets to stellar companions in the Gaia DR4 gold sample, arXiv:2612.22891
+
+\bibitem[Wright(2005)]{wright2005}
+Wright J. T. 2005, PASP, 117, 657
+
+\end{theunbibliography}
+
+\end{document}
