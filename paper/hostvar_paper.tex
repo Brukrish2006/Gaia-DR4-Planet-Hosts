@@ -23,8 +23,8 @@
 \newcommand{\Plow}{P_{\rm low}}
 \newcommand{\Msun}{M_\odot}
 
-\title{\textbf{Planet hosts and look-alike stars in \textit{Gaia}~DR4:\\[2pt]
-detection selection, companion light and the activity of astrometric hosts}}
+\title{\textbf{Do planets change their host stars?\\[2pt]
+Rotation and activity of \textit{Gaia}~DR4 planet hosts\\[2pt] against matched look-alike stars}}
 \author{Harsha Adhikary\\[2pt]
 \small Indian Institute of Science, Bengaluru 560012, India\\
 \small \texttt{harshaa@iisc.ac.in}}
@@ -35,7 +35,7 @@ detection selection, companion light and the activity of astrometric hosts}}
 
 \begin{abstract}
 \noindent
-Kepler studies found that planet hosts rotate somewhat more slowly than comparable stars, but how much of this is physics and how much is detection selection is unclear, because spots and activity make planets harder to find. \textit{Gaia}~DR4 allows a test, since its astrometric planet candidates were found from the star's motion on the sky, which activity hardly affects. We compare known hosts and Gaia's astrometric hosts with matched look-alike field stars in rotation period, spot-modulation amplitude and the Ca\,\textsc{ii} infrared-triplet activity index, using ten look-alikes per host, a two-way sky-cluster bootstrap and placebo tests. Eight tests in two stages were fixed in advance; two analyses added later are labelled as such. Rotation and spot amplitude show no reliable difference; for astrometric hosts the period offset is $+0.003$ [$-0.065$, $+0.072$]\dex. The spot-amplitude excess of Kepler-field hosts ($+0.17$\dex) is a sky-position systematic of DR4. Known hosts are slightly less active than their look-alikes ($-0.62$\pmu, against a star-to-star scatter of about 9.5\pmu); the deficit is largest for hosts of radial-velocity planets, absent in the Kepler field and borderline after metallicity matching, as detection selection predicts. In the second stage, the activity index rises with the flux ratio of an unresolved companion ($+1.92$ [$+1.78$, $+2.06$]\pmu{} between the brightest and faintest thirds of 226,369 binaries), and 2,481 substellar hosts do not differ from hosts of faint stellar companions at equal orbit significance ($-0.25$ [$-0.66$, $+0.16$]\pmu). As an exploratory result, hosts of less significant astrometric orbits are more active ($+0.36$\pmu{} after metallicity matching), consistent with spot-induced astrometric noise. We find no planet-specific activity signature.
+Kepler planet hosts rotate somewhat more slowly than comparable stars, but transit and radial-velocity (RV) searches favour quiet stars, so part of any host--field difference may be selection. \textit{Gaia}~DR4 offers about two thousand planet candidates found from the star's motion on the sky, a method far less sensitive to activity. We compare these astrometric hosts, and known hosts, with ten matched look-alike field stars each in DR4 rotation period, spot amplitude and Ca\,\textsc{ii} infrared-triplet activity, with sky-cluster bootstrap errors, placebo tests and eight tests fixed in advance. We find no planet-specific signal: astrometric hosts rotate like their look-alikes ($+0.003$ [$-0.065$, $+0.072$]\dex), and substellar hosts are as active as hosts of faint stellar companions found by the same pipeline at equal orbit significance ($-0.25$ [$-0.66$, $+0.16$]\pmu). The differences that do appear have other causes. (i) The activity index of unresolved binaries rises with the companion's flux ratio ($+1.92$ [$+1.78$, $+2.06$]\pmu{} between the brightest and faintest thirds of 226,369 binaries), so companion light biases DR4 activity measurements of binaries. (ii) Known hosts are slightly quieter than their look-alikes ($-0.62$\pmu), most strongly RV hosts and not at all in the Kepler field, as detection selection predicts, though the overall deficit is borderline after metallicity matching. (iii) The spot-amplitude excess of Kepler-field hosts ($+0.17$\dex) is a sky-position systematic of DR4. Finally, less significant astrometric orbits belong to more active stars ($+0.76$\pmu; $+0.36$\pmu{} after metallicity matching), opposite to our prediction, hinting that activity affects astrometric detection.
 \end{abstract}
 
 \section{Introduction}
@@ -48,6 +48,8 @@ Two kinds of explanation compete. In the \emph{physical} view, planets, or the p
 
 We ask how much of any host--field difference in rotation, spot amplitude and activity is detection selection, and how much is physics. The key contrast is between known hosts, most of which were found by transits or RVs, and Gaia's astrometric hosts. If only the former differ from their look-alikes, selection is the simpler explanation. A first stage of the analysis (\S\S\ref{sec:rot}--\ref{sec:act}) compared both groups with field stars. Its astrometric-host results raised two questions, which a second, separately planned stage (\S\ref{sec:v2}) set out to answer: does light from an unresolved companion bias the activity index, and are hosts of substellar companions quieter than hosts of faint stellar companions found by the same astrometric pipeline?
 
+The paper makes four contributions. (1) To our knowledge it is the first comparison of Gaia's astrometric hosts with matched field stars in rotation and activity, and it finds no planet-specific difference. (2) It shows that companion light raises the DR4 activity index of unresolved binaries and that the catalogue's companion-mass bounds track flux-ratio limits, which matters for any DR4 study of activity or of astrometric candidates. (3) It compares discovery methods side by side on one all-sky activity index, which reveals the activity signature of detection selection in known hosts and a sky-position systematic in Kepler-field amplitudes. (4) It finds that activity is related to the significance of astrometric orbits, which may matter for astrometric planet searches.
+
 \section{Data}\label{sec:data}
 
 All data come from the \textit{Gaia}~DR4 archive (\texttt{gaiadr4} schema) and the NASA Exoplanet Archive \citep{akeson2013,christiansen2025}, queried in December 2026. Table~\ref{tab:samples} lists the samples.
@@ -55,7 +57,7 @@ All data come from the \textit{Gaia}~DR4 archive (\texttt{gaiadr4} schema) and t
 \begin{itemize}
 \item \textbf{Astrometry and photometry}: \texttt{gaia\_source} ($G$, $G_{\rm BP}-G_{\rm RP}$, parallax, RUWE; \citealt{lindegren2021}).
 \item \textbf{Rotation}: \texttt{vari\_rotation\_modulation} (best period, mean fitted amplitude). Rows with a period of zero count as ``not detected''. Quality tiers (Gold, Silver, Bronze) follow \citet{distefano2026}. Periods within 1.5\,d of the scanning-law aliases at 30.9, 41.5 and 53.7\,d are removed in the main variant.
-\item \textbf{Activity}: \texttt{ap\_emission.activityindex} (nm), the excess equivalent width in the Ca\,\textsc{ii} IRT line cores relative to a photospheric model \citep{lanzafame2023,creevey2023}. We quote differences in picometres (1\pmu{} $=10^{-3}$\,nm). DR4 does not publish a photosphere-corrected $R'_{\rm IRT}$ index.
+\item \textbf{Activity}: \texttt{ap\_emission.activityindex} (nm), the excess equivalent width $\Delta{\rm EW}_{\rm IRT}$ of the Ca\,\textsc{ii} IRT line cores relative to a photospheric model \citep{lanzafame2023,creevey2026}. We quote differences in picometres (1\pmu{} $=10^{-3}$\,nm). DR4 also publishes the corresponding excess flux $R'_{\rm IRT}$ (\texttt{activityflux}), which we did not use.
 \item \textbf{Metallicity}: GSP-Spec \citep{recio2023} and GSP-Phot \citep{andrae2023} [M/H].
 \item \textbf{Astrometric orbits and masses}: \texttt{gaia\_exoplanet\_\allowbreak candidates} (9,581 hosts), \texttt{nss\_two\_\allowbreak body\_\allowbreak orbit} (solution type, period and significance of each orbit) and \texttt{nss\_masses} (primary mass $m_1$, companion-mass bounds $m_2^{\rm lo}$ and $m_2^{\rm up}$, flux ratio, and the probabilities $\Pexo$ and $\Plow$ that the companion is below 20 or 80 Jupiter masses; \citealt{holl2023,arenou2023}).
 \item \textbf{Known planets}: the \texttt{pscomppars} table, cross-matched by DR4 source identifier. Giant planets have $M>100\,M_\oplus$ or $R>8\,R_\oplus$; hot Jupiters are giants with orbital periods under 10\,d.
@@ -262,28 +264,28 @@ H9 & Does detection favour quiet stars? & $+0.76$ [$+0.55$, $+0.97$] & Positive,
 
 \textbf{No planet-specific signature among astrometric hosts.} Gaia's substellar hosts rotate like their look-alikes, and they are as active as hosts of faint stellar companions found by the same pipeline at the same orbit significance. Both groups are slightly more active than single field stars. The quieter subgroup seen in stage 1 does not reappear, and the column used to bin it follows the primary's mass rather than the companion's. We therefore find no sign that stars with substellar companions are intrinsically quieter, at the level of about 0.6\pmu{} in the activity index. These are giant planets and brown dwarfs at 1--3\,au, so the result constrains a planet effect for that population and does not test the Kepler result for small planets directly.
 
-\textbf{Companion light.} The index measures excess flux in the Ca\,\textsc{ii} IRT line cores relative to a single-star template. Light from a companion, or two sets of lines slightly shifted against each other, puts extra flux into those cores, and stellar parameters fitted to a blended spectrum shift the template. The rise of $D_7$ with flux ratio fits this. The slight deficit of binaries with faint companions was not predicted; one possibility is that spectroscopic orbits, which about two thirds of these solutions include, are easier to measure for quiet stars, but we have not tested this.
+\textbf{Companion light.} The index measures the excess equivalent width of the Ca\,\textsc{ii} IRT line cores relative to a single-star model. Light from a companion, or two sets of lines slightly shifted against each other, puts extra flux into those cores, and stellar parameters fitted to a blended spectrum shift the template. The rise of $D_7$ with flux ratio fits this. The slight deficit of binaries with faint companions was not predicted; one possibility is that spectroscopic orbits, which about two thirds of these solutions include, are easier to measure for quiet stars, but we have not tested this.
 
-\textbf{Activity and astrometric orbit significance (exploratory).} The plan expected the least significant orbits to belong to the quietest stars, if detection near the threshold favoured quiet stars. The opposite came out: among hosts of dark companions, active stars sit at lower significance. One reading uses the same mechanism seen from the other side. If spots add astrometric noise, a given orbit reaches a lower significance around an active star, so active stars pile up at low significance among the orbits that are detected. Models predict that spot-induced jitter can reach Gaia's precision for active and fast-rotating stars \citep{morris2018,sowmya2021,sowmya2022}, while it stays below the signal of Earth-like planets around Sun-like stars \citep{deagan2026}. Other explanations remain: spurious low-significance orbits induced by variability, or metallicity, which halves the effect. This reading came after the result, so we present it as a lead for a separately planned test, not as a finding.
+\textbf{Activity and astrometric orbit significance (exploratory).} The plan expected the least significant orbits to belong to the quietest stars, if detection near the threshold favoured quiet stars. The opposite came out: among hosts of dark companions, active stars sit at lower significance. Three explanations are open. First, low-significance solutions are the least reliable part of the catalogue. The DR4 binary processing treats orbits below its significance threshold as more susceptible to noise and keeps some residual spurious orbits at particular periods \citep{arenou2026}, and variability could favour such orbits around active stars. The effect is, however, as large for AstroSpectroSB1 solutions, whose orbits are also seen in radial velocities ($+0.91$ [$+0.48$, $+1.34$]\pmu), as for astrometric-only solutions ($+0.71$ [$+0.48$, $+0.95$]\pmu), so spurious orbits are unlikely to be the whole story. Second, metallicity: matching on [M/H] halves the effect. Third, spot-induced astrometric noise: if spots add noise, a given orbit reaches a lower significance around an active star, so active stars pile up at low significance among the orbits that are detected. Models predict that such jitter reaches Gaia's precision only for active, fast-rotating stars \citep{morris2018,sowmya2021,sowmya2022} and stays below the signal of Earth-like planets around Sun-like stars \citep{deagan2026}. Among M dwarfs within 15\,pc, \citet{destriez2026} found no clear trend between chromospheric activity and astrometric excess; our sample differs in being FGK stars with fitted orbits, compared with matched look-alikes. Because this reading came after the result, we present it as a lead for a separately planned test, for example of activity against the astrometric residuals of single stars, not as a finding.
 
 \textbf{Limitations.}
 \begin{itemize}
 \item In stage 1, the detection-matched design, the Kepler sky test and the activity analysis were defined after earlier results had been seen, and no formal multiple-testing correction was applied across their roughly 30 variants.
 \item Stage 2 reused host stars that stage 1 had already analysed; its independence comes from new comparison groups and definitions fixed in advance, not from new hosts.
 \item The activity effects are small, fractions of a picometre against a star-to-star scatter of about 9.5\pmu. They are population constraints, not properties of individual stars.
-\item The index is not photosphere-corrected. Matching on colour, magnitude and, in checks, [M/H] removes most of that dependence, but not all.
+\item We use the excess equivalent width, not the excess flux $R'_{\rm IRT}$, so the same chromospheric emission gives slightly different values at different temperatures. Matching on colour, magnitude and, in checks, [M/H] removes most of that dependence, but a repeat with $R'_{\rm IRT}$ would be a useful check.
+\item The least significant third of orbits may include solutions that the DR4 processing flags as poorly constrained \citep{arenou2026}; H9 was not repeated without them.
 \item Comparison stars may host undetected planets, which would dilute any real difference.
 \item A fraction of the astrometric candidates are likely near-equal-mass binaries \citep{marcussen2023,baileryjones2026}; the main-sequence cut removes the brightest of these but not all.
 \end{itemize}
 
 \section{Conclusions}
 \begin{enumerate}
-\item In \textit{Gaia}~DR4, planet hosts show no reliable difference from matched field stars in rotation period or spot-modulation amplitude. Gaia's astrometric hosts limit any period offset to $\lesssim0.07$\dex.
-\item The spot-amplitude excess of Kepler-field hosts is a sky-position systematic of DR4.
+\item We find no planet-specific signal in \textit{Gaia}~DR4. Astrometric hosts rotate like matched field stars, limiting any period offset to $\lesssim0.07$\dex, and substellar hosts are as active as hosts of faint stellar companions found by the same pipeline, to about 0.6\pmu.
+\item Companion light raises the DR4 activity index of unresolved binaries, and the \texttt{nss\_masses} companion-mass bounds follow flux-ratio limits. Activity studies of binaries and astrometric candidates need to account for both.
 \item Known hosts are slightly less chromospherically active than their look-alikes, most strongly for RV hosts and not at all in the Kepler field, as detection selection predicts.
-\item Gaia's substellar astrometric hosts are as active as hosts of faint stellar companions found by the same pipeline; we see no planet-specific activity signature.
-\item The DR4 activity index rises with the flux ratio of an unresolved companion, and the \texttt{nss\_masses} companion-mass bounds follow flux-ratio limits.
-\item Exploratory: hosts of less significant astrometric orbits are more active, which may show spot-induced astrometric noise in DR4 and deserves its own test.
+\item The spot-amplitude excess of Kepler-field hosts is a sky-position systematic of DR4; host studies need sky-matched comparison stars.
+\item Exploratory: less significant astrometric orbits belong to more active stars, which may show that activity affects astrometric detection in DR4 and deserves its own test.
 \end{enumerate}
 
 \section*{Data and code availability}
@@ -308,6 +310,9 @@ Andrae, R., Fouesneau, M., Sordo, R., et al. 2023, A\&A, 674, A27
 \bibitem[Arenou et~al.(2023)]{arenou2023}
 Gaia Collaboration, Arenou, F., Babusiaux, C., et al. 2023, A\&A, 674, A34
 
+\bibitem[Arenou et~al.(2026)]{arenou2026}
+Arenou, F., Panuzzo, P., Leclerc, N., et al. 2026, Gaia DR4: Astrometric binary processing, arXiv:2612.04623
+
 \bibitem[Astropy Collaboration et~al.(2022)]{astropy2022}
 Astropy Collaboration, Price-Whelan, A. M., Lim, P. L., et al. 2022, ApJ, 935, 167
 
@@ -326,11 +331,14 @@ Cameron, A. C., Gelbach, J. B., \& Miller, D. L. 2011, J. Bus. Econ. Stat., 29, 
 \bibitem[Christiansen et~al.(2025)]{christiansen2025}
 Christiansen, J. L., McElroy, D. L., Harbut, M., et al. 2025, PSJ, 6, 186
 
-\bibitem[Creevey et~al.(2023)]{creevey2023}
-Creevey, O. L., Sordo, R., Pailler, F., et al. 2023, A\&A, 674, A26
+\bibitem[Creevey et~al.(2026)]{creevey2026}
+Creevey, O. L., Andrae, R., Baudeau, N., et al. 2026, Gaia Data Release 4: The astrophysical parameters, arXiv:2612.04802
 
 \bibitem[Deagan et~al.(2026)]{deagan2026}
 Deagan, C., Montet, B. T., Tuthill, P., et al. 2026, Astrometric exoplanet detection survives solar-like stellar contamination, arXiv:2605.18953
+
+\bibitem[Destriez et~al.(2026)]{destriez2026}
+Destriez, F., Lagrange, A.-M., H\'ebrard, G., et al. 2026, Searching for substellar companion candidates with Gaia. V. M dwarfs within 15 pc studied with absolute astrometry, radial velocities, and direct imaging, arXiv:2610.31006
 
 \bibitem[Distefano et~al.(2026)]{distefano2026}
 Distefano, E., et al. 2026, A\&A, in press, doi:10.1051/0004-6361/202663209
