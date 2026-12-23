@@ -54,9 +54,9 @@ Then `python3 report/make_figures.py` redraws the figures from `results/`.
 
 Practical notes for the Gaia archive: anonymous queries stop after 60 s, so the scripts query by `source_id` ranges and split slow ranges. The archive can also return a truncated result with only a warning; `safeio.tap_async` treats that as an error and splits the query.
 
-## v2 extension (in progress)
+## v2 extension
 
-v1 is frozen at tag `v1.0`. The follow-up asks what sets the activity of Gaia's astrometric hosts: companion light, astrometric detection selection, or the planet. Its plan, frozen before any v2 data, is [`docs/PLAN_v2.md`](docs/PLAN_v2.md).
+v1 is frozen at tag `v1.0`. The v2 run is done: its verdict, numbers and logs are in [`results/v2/`](results/v2/), and a draft paper covering v1 and v2 is in [`paper/`](paper/) (`hostvar_paper.tex`, compiled to `hostvar_paper.pdf`; not yet submitted or reviewed). The follow-up asks what sets the activity of Gaia's astrometric hosts: companion light, astrometric detection selection, or the planet. Its plan, frozen before any v2 data, is [`docs/PLAN_v2.md`](docs/PLAN_v2.md).
 
 | Step | Command | Output |
 | --- | --- | --- |

@@ -1,0 +1,113 @@
+STEP 0 (plan Sect. 2) - catalogue columns only; no host activity values are used
+tables: orbit gaiadr4.nss_two_body_orbit, masses gaiadr4.nss_masses, activity gaiadr4.ap_emission
+
+0a. units and meaning of the mass columns
+  m1               unit 'solMass'  Primary mass
+  m2_lower         unit 'solMass'  Lower confidence level (16th percentile) of the secondary mass
+  m2_upper         unit 'solMass'  Upper confidence level (84th percentile) of the secondary mass
+  m2               unit 'solMass'  Secondary mass
+  fluxratio        unit ''  Flux ratio of the secondary to the primary in the G-band
+  fluxratio_lower  unit ''  Lower value of the flux ratio
+  fluxratio_upper  unit ''  Upper value of the flux ratio
+  -> m2 in M_sun = catalogue value x 1.0
+  v1 m2_upper tertile edges 0.398 and 0.96 (catalogue units) = 0.398 and 0.96 M_sun
+  flux-ratio column in the mass table: yes
+
+0b. does m2_upper track the primary?
+  Spearman rho(m2_upper, m1) = +0.608 over 5132 astrometric hosts  -> |rho| > 0.5: the v1 tertiles partly sorted stars by primary type; companion-mass bins in v2 use q_up = m2_upper / m1
+
+0c. detection significance of the orbit
+  source: gaiadr4.nss_two_body_orbit.significance; finite for 5002 of 5473 astrometric candidate hosts and 441845 of 441845 orbit stars
+  significance: The significance of the solution (i.e. how worth keeping a model is)
+
+0d. photosphere-corrected index
+  none found
+
+0e. young-star flag in the candidate table
+  columns: none; flagged stars: 0
+
+main-sequence ridge (pool stars within 200 pc, RUWE < 1.4; 34569 stars): M_G at BP-RP 0.6 / 0.82 (Sun: 4.67) / 0.9 / 1.2 / 1.5 = 3.34 / 4.61 / 5.06 / 6.27 / 7.11
+
+samples (stars with an activity index, before matching)
+  S-sub 2481 (of which with significance 2400); S-pl 1516; S-dark 46403; S-lum 441845 (with an f for H7: 226369)
+  H7 light fraction f from: catalogue flux ratio (catalogue value present for 51% of S-lum)
+  look-alike pools: H8/H9 82999 stars; H7 single main-sequence 24816 stars
+
+== PRIMARY TESTS (differences in pm = 1e-3 nm; 95% sky-cluster bootstrap) ==
+H7 D7 = top - bottom tertile of f              +1.92 [+1.78,+2.06] pm  p=0.0000  n=36804/44595
+H7 Delta, bottom f tertile                     -0.67 [-0.88,-0.47] pm  p=0.0000  n=44595
+H7 Delta, middle f tertile                     -0.63 [-0.83,-0.42] pm  p=0.0000  n=45052
+H7 Delta, top f tertile                        +1.25 [+1.02,+1.48] pm  p=0.0000  n=36804
+   f tertile edges: 0.002, 0.042 (catalogue flux ratio)
+H8 D8 = Delta_w(S-sub) - Delta_w(S-dark)       -0.25 [-0.66,+0.16] pm  p=0.2347  n=559/566/539/3334/3795/28564  strata [[0], [1], [2]] w [0.34, 0.34, 0.32]
+H8 Delta_w(S-sub)                              +0.87 [+0.49,+1.26] pm  p=0.0000  n=559/566/539
+H8 Delta_w(S-dark)                             +1.12 [+0.92,+1.32] pm  p=0.0000  n=3334/3795/28564
+Delta(S-sub), all matched                      +0.84 [+0.46,+1.22] pm  p=0.0000  n=1723
+H9 D9 = low - high significance tertile        +0.76 [+0.55,+0.97] pm  p=0.0000  n=14782/14631
+
+== PLACEBOS (robust p<0.05 must occur in <= 10% of trials) ==
+placebo hosts per trial: H7 2481 of 226369, H9 8299 of 48803
+H7: p<0.05 in 0.05 of 100; mean -0.01 pm (sd 0.54)
+H8: p<0.05 in 0.01 of 100; mean +0.01 pm (sd 0.21)
+H9: p<0.05 in 0.04 of 100; mean -0.04 pm (sd 0.24)
+
+== [M/H] CHECK (GSP-Spec decides; GSP-Phot reported) ==
+H7 + mh_gspspec                                +1.86 [+1.73,+1.99] pm  p=0.0000  n=24031/31409
+H8 + mh_gspspec                                -0.03 [-0.47,+0.42] pm  p=0.9013  n=384/421/355/2377/2928/22093
+H9 + mh_gspspec                                +0.36 [+0.16,+0.55] pm  p=0.0003  n=11142/10616
+H7 + mh_gspphot                                +1.93 [+1.79,+2.07] pm  p=0.0000  n=31152/37747
+H8 + mh_gspphot                                -0.07 [-0.49,+0.35] pm  p=0.7456  n=452/453/398/2817/3464/25582
+H9 + mh_gspphot                                +0.49 [+0.28,+0.69] pm  p=0.0000  n=13005/12260
+
+# v2 verdict (written by 12_activity_v2.py straight after the primary tests)
+
+| Test | Estimate (pm) | 95% interval (pm) | raw p | Holm p | placebo rate | positive |
+|---|---|---|---|---|---|---|
+| H7 | +1.92 | [+1.78, +2.06] | 0.0000 | 0.0000 | 0.05 | yes |
+| H8 | -0.25 | [-0.66, +0.16] | 0.2347 | 0.2347 | 0.01 | no |
+| H9 | +0.76 | [+0.55, +0.97] | 0.0000 | 0.0000 | 0.04 | yes |
+
+Conditions:
+- H7: interval excludes 0 and Holm p<0.05: yes (Holm p 0.0000); placebo <= 10%: yes; [M/H] same sign, excludes 0: yes
+- H8: interval excludes 0 and Holm p<0.05: no (Holm p 0.2347); placebo <= 10%: yes; [M/H] same sign, excludes 0: no
+- H9: interval excludes 0 and Holm p<0.05: yes (Holm p 0.0000); placebo <= 10%: yes; [M/H] same sign, excludes 0: yes
+
+Delta_w(S-sub) +0.87 pm, Delta_w(S-dark) +1.12 pm, Delta(S-sub, all matched) +0.84 [+0.46, +1.22] pm
+
+Reading (plan Sect. 6):
+- R1: H7 is positive but not in the pattern the plan's outcome table names; see the numbers.
+- R2: inconclusive.
+- H8 could see differences of about 0.58 pm with 80% power.
+
+== SECONDARY (reported, not used for the verdict) ==
+H8 with S-pl                                   -0.25 [-0.72,+0.22] pm  p=0.2955  n=407/415/290/3334/3795/28564
+H9 with S-pl                                   +0.76 [+0.56,+0.97] pm  p=0.0000  n=14316/14629
+index vs log10 P_rot (FGK pool, Gold periods, n=2634): slope +7.26 pm/dex [+6.23, +8.12]
+equivalent d_logP of Delta(S-sub) = +0.116 dex (Kepler +0.056; v1 astrometric period result +0.003 [-0.065, +0.072])
+
+robustness of H8 / H9:
+H8, P_exo > 0.9                                -0.46 [-1.02,+0.10] pm  p=0.1078  n=294/283/214/3334/3795/28564
+H9, P_exo > 0.9                                +0.76 [+0.55,+0.97] pm  p=0.0000  n=14007/14629
+H8, astrometric-only solutions                 -0.37 [-0.77,+0.03] pm  p=0.0734  n=559/566/539/3208/3288/23863
+H9, astrometric-only solutions                 +0.71 [+0.48,+0.95] pm  p=0.0000  n=13070/12523
+H9, AstroSpectroSB1 only                       +0.91 [+0.48,+1.34] pm  p=0.0000  n=1712/2108
+H8, G < 11                                     -1.09 [-1.69,-0.49] pm  p=0.0004  n=190/159/169/650/362/2980
+H9, G < 11                                     +1.12 [+0.70,+1.54] pm  p=0.0000  n=2073/2150
+H8, G >= 11                                    -0.02 [-0.52,+0.48] pm  p=0.9393  n=369/407/370/2684/3433/25584
+H9, G >= 11                                    +0.70 [+0.46,+0.95] pm  p=0.0000  n=12709/12481
+H8, main-sequence cut -0.3                     -0.02 [-0.50,+0.47] pm  p=0.9453  n=448/432/445/2543/2621/20429
+H9, main-sequence cut -0.3                     +0.77 [+0.54,+1.01] pm  p=0.0000  n=10572/11398
+H8, main-sequence cut -0.75                    -0.50 [-0.86,-0.13] pm  p=0.0078  n=644/680/620/4447/5411/38905
+H9, main-sequence cut -0.75                    +0.71 [+0.51,+0.90] pm  p=0.0000  n=20243/18152
+H8, input = EspCs                              +0.06 [-0.46,+0.58] pm  p=0.8231  n=356/354/346/2219/2709/20059
+H9, input = EspCs                              +0.64 [+0.39,+0.89] pm  p=0.0000  n=10179/10240
+H8, input = GSP-Phot                           +0.38 [-0.15,+0.92] pm  p=0.1580  n=137/145/129/810/861/6557
+H9, input = GSP-Phot                           +0.43 [+0.12,+0.75] pm  p=0.0074  n=3479/2921
+
+H7 by orbital period at fixed f (short minus long):
+H7 bottom f tertile: P<10 d minus P>=10 d      +16.74 [+14.85,+18.62] pm  p=0.0000  n=273/44322
+H7 middle f tertile: P<10 d minus P>=10 d      +15.61 [+13.68,+17.54] pm  p=0.0000  n=210/44842
+H7 top f tertile: P<10 d minus P>=10 d         +20.90 [+18.82,+22.98] pm  p=0.0000  n=189/36615
+
+wrote v2_out/verdict.md and v2_out/results_v2.csv
+DONE

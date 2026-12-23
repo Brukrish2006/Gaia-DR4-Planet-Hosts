@@ -1,0 +1,34 @@
+STEP 0 (plan Sect. 2) - catalogue columns only; no host activity values are used
+tables: orbit gaiadr4.nss_two_body_orbit, masses gaiadr4.nss_masses, activity gaiadr4.ap_emission
+
+0a. units and meaning of the mass columns
+  m1               unit 'solMass'  Primary mass
+  m2_lower         unit 'solMass'  Lower confidence level (16th percentile) of the secondary mass
+  m2_upper         unit 'solMass'  Upper confidence level (84th percentile) of the secondary mass
+  m2               unit 'solMass'  Secondary mass
+  fluxratio        unit ''  Flux ratio of the secondary to the primary in the G-band
+  fluxratio_lower  unit ''  Lower value of the flux ratio
+  fluxratio_upper  unit ''  Upper value of the flux ratio
+  -> m2 in M_sun = catalogue value x 1.0
+  v1 m2_upper tertile edges 0.398 and 0.96 (catalogue units) = 0.398 and 0.96 M_sun
+  flux-ratio column in the mass table: yes
+
+0b. does m2_upper track the primary?
+  Spearman rho(m2_upper, m1) = +0.608 over 5132 astrometric hosts  -> |rho| > 0.5: the v1 tertiles partly sorted stars by primary type; companion-mass bins in v2 use q_up = m2_upper / m1
+
+0c. detection significance of the orbit
+  source: gaiadr4.nss_two_body_orbit.significance; finite for 5002 of 5473 astrometric candidate hosts and 441845 of 441845 orbit stars
+  significance: The significance of the solution (i.e. how worth keeping a model is)
+
+0d. photosphere-corrected index
+  none found
+
+0e. young-star flag in the candidate table
+  columns: none; flagged stars: 0
+
+main-sequence ridge (pool stars within 200 pc, RUWE < 1.4; 34569 stars): M_G at BP-RP 0.6 / 0.82 (Sun: 4.67) / 0.9 / 1.2 / 1.5 = 3.34 / 4.61 / 5.06 / 6.27 / 7.11
+
+samples (stars with an activity index, before matching)
+  S-sub 2481 (of which with significance 2400); S-pl 1516; S-dark 46403; S-lum 441845 (with an f for H7: 226369)
+  H7 light fraction f from: catalogue flux ratio (catalogue value present for 51% of S-lum)
+  look-alike pools: H8/H9 82999 stars; H7 single main-sequence 24816 stars
