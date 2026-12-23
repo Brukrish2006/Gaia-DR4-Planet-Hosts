@@ -228,3 +228,32 @@ decision rule are unchanged unless stated.
    shared code in `pipeline/v2_stats.py`. Outputs go to `v2_out/` in the working folder, and are
    copied to `results/v2/` for the repository. `pipeline/test_v2_dryrun.py` runs the whole
    analysis on fake input files.
+
+The next two were made on 23 December 2026, **after step 0 and before any test**. Step 0 reads
+catalogue columns only (no host activity values were used or looked at).
+
+8. **Main-sequence ridge from pool stars within 200 pc** (changes the implementation in
+   Sect. 3 and amendment 2). On the real pool, step 0 put the ridge at M_G 4.08 at the Sun's
+   colour (BP-RP 0.82), 0.6 mag brighter than the Sun (4.67). Luminous, slightly evolved stars
+   are overrepresented in a sample limited by apparent magnitude, and they pulled the median
+   up. With that ridge an equal-mass twin (-0.75 mag) would pass the dM_G >= -0.5 cut, which
+   defeats the cut's purpose. Built from the 34,569 pool stars within 200 pc, a sample limited
+   more by volume than by brightness, the ridge gives 4.61 at the Sun's colour (100 pc: 4.76;
+   300 pc: 4.51). The clipping of amendment 2 is kept.
+9. **Placebo sample size.** In the real data the hosts outnumber the look-alike pools (about
+   227,000 S-lum stars with a catalogue flux ratio; about 82,000 S-sub plus S-dark hosts
+   against about 83,000 pool stars). Swapping one look-alike per host in as a fake host would
+   remove most of the pool. So the H7 and H9 placebos draw, in each trial, a random subset of
+   hosts of at most 10% of the pool's size, keeping their tertile labels. The H8 placebo (label
+   shuffle within strata) is unchanged. The decision rule (at most 10% of 100 trials with
+   p < 0.05) is unchanged.
+
+Step 0 also reported, for the record: masses in M_sun, with `m2_lower` and `m2_upper` behaving
+as bounds for a dark companion and for the largest flux ratio allowed (`fluxratio_lower` is 0
+and `fluxratio_upper` mostly 1, although the archive describes them as 16th and 84th
+percentiles); rho(m2_upper, m1) = +0.61 over 5,132 astrometric hosts, so the v1 tertiles of
+`m2_upper` partly sorted stars by primary mass (0b); significance for 5,002 of 5,473 astrometric
+candidate hosts; no young-star flag in the DR4 candidate table (0e); no photosphere-corrected
+index (0d); and a catalogue flux ratio for 51% of S-lum, only from solutions that combine
+astrometry with spectroscopy (`ASTROSPECTROSB1_M1`, `ORBITAL_SB1_M1`, `ORBITAL_LIA_M1`), so H7
+uses those systems (amendment 4).

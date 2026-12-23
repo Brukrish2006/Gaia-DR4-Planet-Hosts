@@ -31,6 +31,8 @@ K = 10
 M2_TO_MSUN = None        # None = from the unit in v2_schema.csv (step 0a); set by hand if unknown
 P_LOW_MIN, P_EXO_MIN = 0.5, 0.5
 DARK_M2 = (0.08, 0.30)   # S-dark: dark-companion mass m2_lower in M_sun
+RIDGE_MAX_PC = 200       # main-sequence ridge from pool stars within this distance (amendment 8)
+PLACEBO_FRAC = 0.10      # placebo hosts per trial: at most this share of the look-alike pool (amendment 9)
 H8_MIN_DARK = 100        # fewer matched S-dark hosts: H8 reported as underpowered
 STRATUM_MIN = 30         # S-dark hosts per significance stratum before merging
 R2_VALUE = -0.00082      # v1 lightest-tertile result (nm), for the last row of the outcome table
@@ -124,7 +126,7 @@ if corb is not None:
 pool_raw = pd.concat([load(f) for f in ("controls.csv", "controls_bright.csv") if os.path.exists(f)])
 pool_raw = pool_raw.drop_duplicates("source_id")
 POOL_ALL = hs.prepare(pool_raw)                       # RUWE < 1.4, as v1
-ridge, ridge_tab = v2.ms_ridge(POOL_ALL)
+ridge, ridge_tab = v2.ms_ridge(POOL_ALL[1000.0 / POOL_ALL.parallax < RIDGE_MAX_PC])
 
 
 def attach(df, own_act=False):
@@ -241,8 +243,9 @@ log0(f"  {cfg.get('rprime_col') or 'none found'}" + ("" if has_rp or not cfg.get
 log0("\n0e. young-star flag in the candidate table")
 log0(f"  columns: {young_cols or 'none'}; flagged stars: {len(young_ids)}")
 
-log0("\nmain-sequence ridge (pool, RUWE < 1.4): M_G at BP-RP 0.6 / 0.9 / 1.2 / 1.5 = " +
-     " / ".join(f"{ridge(x):.2f}" for x in (0.6, 0.9, 1.2, 1.5)))
+log0(f"\nmain-sequence ridge (pool stars within {RIDGE_MAX_PC} pc, RUWE < 1.4; "
+     f"{int((1000.0 / POOL_ALL.parallax < RIDGE_MAX_PC).sum())} stars): M_G at BP-RP 0.6 / 0.82 (Sun: 4.67) / 0.9 / 1.2 / 1.5 = " +
+     " / ".join(f"{ridge(x):.2f}" for x in (0.6, 0.82, 0.9, 1.2, 1.5)))
 
 # ---- samples (sizes only) ----
 m2l = pd.to_numeric(O.get("m2_lower"), errors="coerce") * (factor or np.nan)
@@ -392,9 +395,20 @@ report("H9", "H9 D9 = low - high significance tertile", r9)
 emit("\n== PLACEBOS (robust p<0.05 must occur in <= 10% of trials) ==")
 rng = np.random.default_rng(2027)
 pl = {}
+
+
+def placebo_hosts(hosts, pool):
+    """Amendment 9: at most PLACEBO_FRAC of the pool's size, drawn at random each trial,
+    so that swapping look-alikes in as hosts does not empty the pool."""
+    m = min(len(hosts), int(PLACEBO_FRAC * len(pool)))
+    return hosts.iloc[np.sort(rng.choice(len(hosts), m, replace=False))]
+
+
+emit(f"placebo hosts per trial: H7 {min(len(SLUM), int(PLACEBO_FRAC * len(P7)))} of {len(SLUM)}, "
+     f"H9 {min(len(DARKH), int(PLACEBO_FRAC * len(P)))} of {len(DARKH)}")
 d_, p_ = [], []
 for t in range(args.placebo):
-    fake, rest = v2.lookalike_swap(SLUM, P7, v2.SCALES_H7, K, rng, ["f_tert"])
+    fake, rest = v2.lookalike_swap(placebo_hosts(SLUM, P7), P7, v2.SCALES_H7, K, rng, ["f_tert"])
     _, r = h7(fake, rest, nb=NB_PL, seed=1000 + t)
     d_.append(r["est"]), p_.append(r["p"])
 pl["H7"] = (np.nanmean(np.array(p_) < 0.05), np.nanmean(d_), np.nanstd(d_))
@@ -417,7 +431,7 @@ if G8 is not None:
     pl["H8"] = (np.nanmean(np.array(p_) < 0.05), np.nanmean(d_), np.nanstd(d_))
 d_, p_ = [], []
 for t in range(args.placebo):
-    fake, rest = v2.lookalike_swap(DARKH, P, hs.SCALES_BASE, K, rng, ["s_tert"])
+    fake, rest = v2.lookalike_swap(placebo_hosts(DARKH, P), P, hs.SCALES_BASE, K, rng, ["s_tert"])
     _, r = h9(fake, rest, nb=NB_PL, seed=3000 + t)
     d_.append(r["est"]), p_.append(r["p"])
 pl["H9"] = (np.nanmean(np.array(p_) < 0.05), np.nanmean(d_), np.nanstd(d_))
