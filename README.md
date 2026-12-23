@@ -56,7 +56,7 @@ Practical notes for the Gaia archive: anonymous queries stop after 60 s, so the 
 
 ## v2 extension
 
-v1 is frozen at tag `v1.0`. The v2 run is done: its verdict, numbers and logs are in [`results/v2/`](results/v2/), and a draft paper covering v1 and v2 is in [`paper/`](paper/) (`hostvar_paper.tex`, compiled to `hostvar_paper.pdf`; not yet submitted or reviewed). The follow-up asks what sets the activity of Gaia's astrometric hosts: companion light, astrometric detection selection, or the planet. Its plan, frozen before any v2 data, is [`docs/PLAN_v2.md`](docs/PLAN_v2.md).
+v1 is frozen at tag `v1.0`. The v2 run is done: its verdict, numbers and logs are in [`results/v2/`](results/v2/), and a draft paper covering v1 and v2 is in [`paper/`](paper/) (`hostvar_paper.tex`, compiled to `hostvar_paper.pdf`; not yet submitted or reviewed). The paper is also available as a preprint on Zenodo: [doi:10.5281/zenodo.25553709](https://doi.org/10.5281/zenodo.25553709). The follow-up asks what sets the activity of Gaia's astrometric hosts: companion light, astrometric detection selection, or the planet. Its plan, frozen before any v2 data, is [`docs/PLAN_v2.md`](docs/PLAN_v2.md).
 
 | Step | Command | Output |
 | --- | --- | --- |
