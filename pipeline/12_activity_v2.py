@@ -261,9 +261,11 @@ SLUM = O[fgk(O) & O.act.notna()].copy()
 fr = pd.to_numeric(SLUM.get("fluxratio"), errors="coerce") if "fluxratio" in SLUM else pd.Series(np.nan, SLUM.index)
 f_src = "catalogue flux ratio" if fr.notna().mean() >= 0.5 else "overluminosity dM_G"
 SLUM["f"] = fr if f_src.startswith("catalogue") else v2.flux_ratio_from_dmg(SLUM.dmg)
+n_slum_all = len(SLUM)
+SLUM = SLUM[np.isfinite(SLUM.f)].reset_index(drop=True)      # H7 uses only stars with an f (amendment 4)
 log0("\nsamples (stars with an activity index, before matching)")
 log0(f"  S-sub {len(SSUB)} (of which with significance {int(SSUB.orb_sig.notna().sum())}); "
-     f"S-pl {len(SPL)}; S-dark {len(SDARK)}; S-lum {len(SLUM)}")
+     f"S-pl {len(SPL)}; S-dark {len(SDARK)}; S-lum {n_slum_all} (with an f for H7: {len(SLUM)})")
 log0(f"  H7 light fraction f from: {f_src} (catalogue value present for {fr.notna().mean():.0%} of S-lum)")
 log0(f"  look-alike pools: H8/H9 {len(P)} stars; H7 single main-sequence {len(P7)} stars")
 if len(SDARK) < H8_MIN_DARK:
