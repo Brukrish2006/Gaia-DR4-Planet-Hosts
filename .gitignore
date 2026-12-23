@@ -19,3 +19,5 @@ report/*.synctex.gz
 # v2 run files (copy v2_out/ to results/v2/ when committing results)
 pipeline/v2_out/
 pipeline/v2_fetch_config.json
+paper/jaa/cover_letter*
+paper/jaa/Cover_letter*
